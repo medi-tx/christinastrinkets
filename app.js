@@ -640,6 +640,7 @@ $("#copy-cashtag")?.addEventListener("click", async () => {
    --------------------------------------------------------- */
 function setupReveal() {
   if (!("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("js-reveal");
   const targets = $$(
     ".hero__copy, .hero__art, .section-head, .product-card, .gallery-tile, " +
     ".about__art, .about__copy, .step, .order-summary, .order-form-wrap, " +
