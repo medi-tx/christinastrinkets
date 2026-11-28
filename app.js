@@ -721,7 +721,7 @@ function prepareTestimonial() {
     firstInvalid = firstInvalid || wordsInput;
   }
   if (permission && !permission.checked) {
-    showTestimonialError(permission, "Please confirm I can share your note before publishing it.");
+    showTestimonialError(permission, "Please confirm I can share your note and photos before publishing them.");
     firstInvalid = firstInvalid || permission;
   }
   if (firstInvalid) {
@@ -737,6 +737,8 @@ function prepareTestimonial() {
     `Piece / order: ${$("#testimonial-piece")?.value.trim() || "(not specified)"}`,
     "",
     wordsInput?.value.trim() || "(none)",
+    "",
+    "Want to share a photo? Attach it to this email if you'd like.",
     "",
     "Permission to publish: yes",
   ].join("\n");

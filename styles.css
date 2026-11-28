@@ -891,6 +891,18 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
 }
 .testimonial-form h3 { font-size: 23px; }
 .testimonial-form > p:not(.form-fineprint) { margin: 8px 0 24px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.testimonial-photo-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: -6px 0 22px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sage-wash);
+  color: var(--olive-800);
+  font-size: 13px;
+}
+.testimonial-photo-tip svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--coral); margin-top: 2px; }
 .testimonial-form .check-field { margin-top: 0; }
 .check-field.has-error input { outline: 2px solid var(--clay); outline-offset: 2px; }
 

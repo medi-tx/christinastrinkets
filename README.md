@@ -133,7 +133,9 @@ This is still a static site — there is no build step and no runtime image proc
 
 The **Before you order** section on `index.html` holds the order clarity and starter policies: what happens after the form, turnaround, shipping/pickup, custom pricing, changes/returns/damage, and privacy. The wording is intentionally general — review the ranges and replace them with Christina's firm policies before treating them as final.
 
-The **Kind words** section has an empty `#testimonial-list` plus a submission form. Because the site is static, submitted notes cannot publish themselves: the form opens an email draft to `contactEmail`, with a "Copy note instead" fallback. To publish an approved quote, replace the `.testimonial-empty` paragraph in `index.html` with a block like this:
+The **Kind words** section has an empty `#testimonial-list` plus a submission form. Because the site is static, submitted notes cannot publish themselves: the form opens an email draft to `contactEmail`, with a "Copy note instead" fallback.
+
+The form includes a short photo tip, and the email body reminds customers to attach a photo in their email app if they want to share one. A `mailto:` link can't attach files by itself, so the site simply tells them to add the picture to the email that opens. To publish an approved quote or photo, replace the `.testimonial-empty` paragraph in `index.html` with a block like this:
 
 ```html
 <blockquote class="testimonial-card">
@@ -159,9 +161,9 @@ All colors are CSS variables at the top of **`styles.css`** under `:root`. Chang
 - **Before you order** — order clarity and starter policies
 - **Order** — order list summary + request form with validation + optional donation field + Cash App payment button and details
 - **FAQ** — expandable questions
-- **Kind words** — a place for approved testimonials + a form that emails a new note to Christina
+- **Kind words** — a place for approved testimonials + a form that emails a note and reminds customers to attach photos
 - **Support the craft** — Cash App donation button for anyone who wants to help, even without ordering
-- **Get yours locally** — where to find Christina's work in person at Gray Leopard in Buna, with a directions link
+- **Get yours locally** — where to find Christina's crochet hand towels in person at Gray Leopard Boutique & Vendor Mall in Buna, with a directions link
 - **Contact** — email + social links
 - **Order drawer** — slide-out basket with quantities and estimated total
 
@@ -172,7 +174,7 @@ All colors are CSS variables at the top of **`styles.css`** under `:root`. Chang
 
 The five crochet items have prices shown on their cards and a "Request this" link that jumps to the order form. The paint-by-number card says "Price on request". Every order — listed, custom or combined — goes through the form first; Christina confirms the total, then the customer pays with Cash App. The form also has an optional donation field for anyone who wants to add a little extra toward supplies, and the Support the craft section lets non-customers donate directly through the same Cash App $cashtag.
 
-The **Get yours locally** section lists the in-person shop: Gray Leopard, 819 TX-62, Buna, Texas 77612. The address appears in the intro and in the shop panel, with one-tap directions for **Apple Maps**, **Google Maps**, and **Waze**. If the shop or address changes, update both address spots and all three map links in that section of `index.html`.
+The **Get yours locally** section lists the in-person shop: Gray Leopard Boutique & Vendor Mall, 819 TX-62, Buna, Texas 77612. The address appears in the intro and in the shop panel, with one-tap directions for **Apple Maps**, **Google Maps**, and **Waze**. If the shop or address changes, update both address spots and all three map links in that section of `index.html`.
 
 ## Deploying
 
