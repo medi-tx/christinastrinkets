@@ -86,7 +86,7 @@ Cash App does not collect shipping details, calculate tax, or send receipts for 
 
 ### 5. Portfolio images
 
-Gallery tiles are in `#gallery` in `index.html`:
+Gallery tiles are in `#gallery` in **`portfolio.html`**, which is its own page now (linked as the first button in the nav). The homepage no longer scrolls through the portfolio:
 
 ```html
 <button class="gallery-tile" data-category="painting"
@@ -123,23 +123,46 @@ Seven paint-by-number pieces Christina painted are in `assets/` as `painting-1.j
 
 Two Christmas dish towel photos are in `assets/` as `christmas-towel-1.jpg` and `christmas-towel-2.jpg`. They're in the portfolio gallery and tagged for both **Crochet** and **Gifts & decor**; edit the `data-category` values on those tiles to change that. The portfolio filter supports space-separated categories.
 
+## Order details, policies and testimonials
+
+The **Before you order** section on `index.html` holds the order clarity and starter policies: what happens after the form, turnaround, shipping/pickup, custom pricing, changes/returns/damage, and privacy. The wording is intentionally general — review the ranges and replace them with Christina's firm policies before treating them as final.
+
+The **Kind words** section has an empty `#testimonial-list` plus a submission form. Because the site is static, submitted notes cannot publish themselves: the form opens an email draft to `contactEmail`, with a "Copy note instead" fallback. To publish an approved quote, replace the `.testimonial-empty` paragraph in `index.html` with a block like this:
+
+```html
+<blockquote class="testimonial-card">
+  <p class="testimonial-card__quote">Christina made the sweetest towel — it arrived beautifully packed and my mom loved it.</p>
+  <footer><strong>Sam R.</strong> Christmas dish towel</footer>
+</blockquote>
+```
+
+Only add quotes after the customer gives permission, and use a first name or initials as shown on the form.
+
 ## Colors and fonts
 
 All colors are CSS variables at the top of **`styles.css`** under `:root`. Change `--olive-700`, `--clay`, `--coral`, `--mustard`, etc. to retheme the whole site. The sage is `#9CAF88` (`--sage`) and is used on buttons, the brand mark, and active filters; the `--olive-*` text/panel colors are deeper shades of that same sage. The warm coral accent (`--clay`, `--clay-dark`, `--coral`, `--bark`) is currently `#F89A8E` and is used on the mushroom icons, decorative icons, eyebrow text, links, product chips, and the dark contact panel. Fonts are loaded from Google Fonts (Fraunces + DM Sans), with system fallbacks if they can't load.
 
 ## What's on the page
 
+**`index.html` (homepage)**
+
 - **Hero** with a little handmade collage
 - **Collection** — 6 pieces with "add to order" buttons
-- **Portfolio** — filterable gallery with a lightbox (arrow keys and Escape work)
 - **About** — maker bio and signature
 - **How it works** — three-step explainer
+- **Before you order** — order clarity and starter policies
 - **Order** — order list summary + request form with validation + optional donation field + Cash App payment button and details
 - **FAQ** — expandable questions
+- **Kind words** — a place for approved testimonials + a form that emails a new note to Christina
 - **Support the craft** — Cash App donation button for anyone who wants to help, even without ordering
 - **Get yours locally** — where to find Christina's work in person at Gray Leopard in Buna, with a directions link
 - **Contact** — email + social links
 - **Order drawer** — slide-out basket with quantities and estimated total
+
+**`portfolio.html` (separate page)**
+
+- Filterable gallery with a lightbox (arrow keys and Escape work), including the two Christmas dish towels first
+- First button in the nav on both pages; homepage links and product copy point to this page
 
 The five crochet items have prices shown on their cards and a "Request this" link that jumps to the order form. The paint-by-number card says "Price on request". Every order — listed, custom or combined — goes through the form first; Christina confirms the total, then the customer pays with Cash App. The form also has an optional donation field for anyone who wants to add a little extra toward supplies, and the Support the craft section lets non-customers donate directly through the same Cash App $cashtag.
 
@@ -149,8 +172,10 @@ The **Get yours locally** section lists the in-person shop: Gray Leopard, 819 TX
 
 It's static files, so any host works:
 
-- **GitHub Pages:** push the folder to a repo, then Settings → Pages → Deploy from a branch. Since this repo already has a CNAME at the root, put these files in their own folder (e.g. `/crochet-site`) or replace the root site if that's intended.
+- **GitHub Pages:** push these files to the repo root, then Settings → Pages → Deploy from a branch. For a custom domain, add a root `CNAME` file containing just `www.christinastrinkets.com`, then set the DNS records at the registrar and enable Enforce HTTPS. Both `index.html` and `portfolio.html` must be at the root for their links to work.
 - **Netlify / Vercel / Cloudflare Pages:** drag-and-drop the `crochet-site` folder, or connect the repo with publish directory set to `crochet-site`.
+
+GitHub's CDN can keep an old copy of CSS/JS for a few minutes. Each HTML file has a small version query (`styles.css?v=...` / `app.js?v=...`); after editing CSS or JS, change those query values in **both** HTML files to force a fresh load.
 
 If you use Netlify Forms, add `netlify` as an attribute on the `<form>` and set the endpoint accordingly — or just keep the email approach, which needs no configuration at all.
 
@@ -158,9 +183,10 @@ If you use Netlify Forms, add `netlify` as an attribute on the `<form>` and set 
 
 ```
 crochet-site/
-├── index.html          All page content
+├── index.html          Homepage content
+├── portfolio.html      Separate portfolio/gallery page
 ├── styles.css          Design, layout, responsive rules
-├── app.js              Config + all interactivity
+├── app.js              Config + all interactivity (safe on both pages)
 ├── README.md           This file
 └── assets/             Real photos + a few illustrations + favicon
 ```

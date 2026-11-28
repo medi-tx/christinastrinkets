@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio — Handmade by Christina</title>
+  <meta name="description" content="Browse hand-crocheted towels, Christmas dish towels and paint-by-number pieces painted by hand by Christina.">
+  <meta name="theme-color" content="#6f8a60">
+  <meta property="og:title" content="Portfolio — Handmade by Christina">
+  <meta property="og:description" content="Hand-crocheted towels, Christmas dish towels and hand-painted pieces, made slowly with love.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/christmas-towel-1.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,50,1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3507ea7d">
+</head>
+<body class="portfolio-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Reusable icons -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mushroom" viewBox="0 0 48 48">
+      <path d="M20 27c-1 8-1 13 1 16a7 7 0 0 0 14 0c2-3 2-8 1-16Z" fill="currentColor" opacity=".55"/>
+      <path d="M6 27C7 12 15 5 27 5s20 7 21 22c-8 5-14 6-21 6S14 32 6 27Z" fill="currentColor"/>
+      <circle cx="19" cy="18" r="3.4" fill="#f7f2e5"/><circle cx="32" cy="14" r="2.8" fill="#f7f2e5"/><circle cx="37" cy="23" r="2.4" fill="#f7f2e5"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.4-8 10-8 10Z" fill="currentColor"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c.8 6 2 7.2 8 8-6 .8-7.2 2-8 8-.8-6-2-7.2-8-8 6-.8 7.2-2 8-8Z" fill="currentColor"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="5.5" rx="3" ry="4.5"/><ellipse cx="18.5" cy="12" rx="4.5" ry="3"/><ellipse cx="12" cy="18.5" rx="3" ry="4.5"/><ellipse cx="5.5" cy="12" rx="4.5" ry="3"/></g><circle cx="12" cy="12" r="3" fill="#d8a94b"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m14 6 4 4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="announce">
+      <svg class="announce__icon"><use href="#i-flower"/></svg>
+      <span>Handmade in small batches &middot; Every order is made just for you</span>
+      <svg class="announce__icon"><use href="#i-flower"/></svg>
+    </div>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Handmade by Christina — home">
+        <span class="brand__mark"><svg><use href="#i-mushroom"/></svg></span>
+        <span class="brand__name" data-config="siteName">Handmade by Christina</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <a class="btn btn--olive btn--sm" href="portfolio.html" aria-current="page">Portfolio</a>
+        <a href="index.html#collection">The collection</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#order-details">Order details</a>
+        <a href="index.html#local">Local</a>
+        <a href="index.html#faq">FAQ</a>
+        <a class="btn btn--ghost btn--sm" href="index.html#order">Start an order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="portfolio-page-hero">
+      <div class="container">
+        <p class="eyebrow"><svg><use href="#i-sparkle"/></svg> The portfolio</p>
+        <h1>Things I've <em>made &amp; painted</em></h1>
+        <p class="hero__lead">A little look at recent work — crochet pieces, Christmas dish towels, paint-by-number pieces Christina has finished, and bits and bobs in between. Tap any image for a closer look.</p>
+        <div class="hero__actions">
+          <a class="btn btn--olive" href="index.html#order">Start an order <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="index.html">Back to home</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--portfolio" id="gallery-section">
+      <div class="container">
+        <div class="filters" role="tablist" aria-label="Filter portfolio">
+          <button class="filter is-active" type="button" role="tab" aria-selected="true" data-filter="all">Everything</button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="crochet">Crochet</button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="painting">Painting</button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="gifts">Gifts &amp; decor</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+          <button class="gallery-tile" type="button" data-category="crochet gifts" data-full="assets/christmas-towel-1.jpg" data-caption="Christmas dish towel — handmade crochet" aria-label="View Christmas dish towel">
+            <img src="assets/christmas-towel-1.jpg" alt="Handmade crochet Christmas dish towel by Christina" loading="eager"><span class="gallery-tile__label">Christmas dish towel</span>
+          </button>
+          <button class="gallery-tile" type="button" data-category="crochet gifts" data-full="assets/christmas-towel-2.jpg" data-caption="Christmas dish towels — handmade crochet" aria-label="View Christmas dish towels">
+            <img src="assets/christmas-towel-2.jpg" alt="Handmade crochet Christmas dish towels by Christina" loading="eager"><span class="gallery-tile__label">Christmas towels</span>
+          </button>
+          <button class="gallery-tile gallery-tile--tall" type="button" data-category="crochet" data-full="assets/photo-0711.jpg" data-caption="Trash bag holder — handmade crochet" aria-label="View trash bag holder">
+            <img src="assets/photo-0711.jpg" alt="Handmade crochet trash bag holder by Christina" loading="lazy"><span class="gallery-tile__label">Trash bag holder</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-1.jpg" data-caption="Painted piece 1 — paint-by-number, painted by Christina" aria-label="View painted piece 1">
+            <img src="assets/painting-1.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 1</span>
+          </button>
+          <button class="gallery-tile" type="button" data-category="gifts" data-full="assets/photo-0715.jpg" data-caption="Custom color hanging dish towel — crochet" aria-label="View custom color hanging dish towel">
+            <img src="assets/photo-0715.jpg" alt="Custom color crochet hanging dish towel by Christina" loading="lazy"><span class="gallery-tile__label">Custom color towel</span>
+          </button>
+          <button class="gallery-tile" type="button" data-category="crochet" data-full="assets/photo-0712.jpg" data-caption="Crochet hanging towels" aria-label="View crochet hanging towels">
+            <img src="assets/photo-0712.jpg" alt="Handmade crochet hanging towels by Christina" loading="lazy"><span class="gallery-tile__label">Hanging towels</span>
+          </button>
+          <button class="gallery-tile gallery-tile--wide gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-2.jpg" data-caption="Painted piece 2 — paint-by-number, painted by Christina" aria-label="View painted piece 2">
+            <img src="assets/painting-2.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 2</span>
+          </button>
+          <button class="gallery-tile" type="button" data-category="gifts" data-full="assets/photo-0716.jpg" data-caption="Custom design hanging dish towels — crochet" aria-label="View custom design hanging dish towels">
+            <img src="assets/photo-0716.jpg" alt="Custom design crochet hanging dish towels by Christina" loading="lazy"><span class="gallery-tile__label">Custom design towels</span>
+          </button>
+          <button class="gallery-tile gallery-tile--tall" type="button" data-category="gifts" data-full="assets/photo-0713.jpg" data-caption="Crochet hanging dish towel" aria-label="View crochet hanging dish towel">
+            <img src="assets/photo-0713.jpg" alt="Handmade crochet hanging dish towel by Christina" loading="lazy"><span class="gallery-tile__label">Dish towel</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-3.jpg" data-caption="Painted piece 3 — paint-by-number, painted by Christina" aria-label="View painted piece 3">
+            <img src="assets/painting-3.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 3</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-4.jpg" data-caption="Painted piece 4 — paint-by-number, painted by Christina" aria-label="View painted piece 4">
+            <img src="assets/painting-4.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 4</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-5.jpg" data-caption="Painted piece 5 — paint-by-number, painted by Christina" aria-label="View painted piece 5">
+            <img src="assets/painting-5.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 5</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-6.jpg" data-caption="Painted piece 6 — paint-by-number, painted by Christina" aria-label="View painted piece 6">
+            <img src="assets/painting-6.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 6</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-7.jpg" data-caption="Painted piece 7 — paint-by-number, painted by Christina" aria-label="View painted piece 7">
+            <img src="assets/painting-7.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 7</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="index.html">
+          <span class="brand__mark"><svg><use href="#i-mushroom"/></svg></span>
+          <span class="brand__name" data-config="siteName">Handmade by Christina</span>
+        </a>
+        <p>Cozy crochet, hand-painted pieces and little handmade treasures from a Christian-owned small business. Made slowly, with love and a lot of yarn.</p>
+      </div>
+      <div class="footer__links">
+        <h3>Explore</h3>
+        <a href="portfolio.html" aria-current="page">Portfolio</a>
+        <a href="index.html#collection">The collection</a>
+        <a href="index.html#about">About the maker</a>
+        <a href="index.html#order-details">Order details</a>
+        <a href="index.html#local">Get yours locally</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#testimonials">Kind words</a>
+      </div>
+      <div class="footer__links">
+        <h3>Get in touch</h3>
+        <a href="mailto:stina7324@gmail.com" data-config-href="contactEmail">stina7324@gmail.com</a>
+        <a href="https://instagram.com/" data-config-href="instagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.etsy.com/" data-config-href="etsyUrl" target="_blank" rel="noopener noreferrer">Etsy shop</a>
+        <a href="index.html#order">Place an order</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year">2026</span> <span data-config="siteName">Handmade by Christina</span>. Handmade with care.</p>
+      <a href="#top">Back to top <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer" hidden>
+    <button class="lightbox__close icon-btn" id="lightbox-close" type="button" aria-label="Close image viewer"><svg><use href="#i-close"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <figure>
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next image">&#8250;</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js?v=b6f36825"></script>
+</body>
+</html>

@@ -36,7 +36,9 @@ function applyConfig() {
     if (el.textContent.trim() === "hello@example.com") el.textContent = value;
   });
 
-  document.title = `${CONFIG.siteName} — Crochet, Art & Cozy Little Things`;
+  if (!document.body.classList.contains("portfolio-page")) {
+    document.title = `${CONFIG.siteName} — Crochet, Art & Cozy Little Things`;
+  }
   renderCashAppOption();
 }
 
@@ -157,7 +159,7 @@ function orderTotal() {
 /* ---------------------------------------------------------
    Render: add buttons, summary, drawer, form items
    --------------------------------------------------------- */
-const emptySummaryHTML = $("#order-summary-items").innerHTML;
+const emptySummaryHTML = $("#order-summary-items")?.innerHTML || "";
 
 function renderAddButtons() {
   $$("[data-add]").forEach((button) => {
@@ -172,6 +174,7 @@ function renderAddButtons() {
 
 function renderFormItems() {
   const container = $("#form-items");
+  if (!container) return;
   container.textContent = "";
 
   products.forEach((product) => {
@@ -205,6 +208,7 @@ function renderSummary() {
   const container = $("#order-summary-items");
   const totalRow = $("#order-summary-total");
   const clearButton = $("#clear-order");
+  if (!container || !totalRow || !clearButton) return;
   const entries = orderEntries();
 
   if (!entries.length) {
@@ -227,20 +231,23 @@ function renderSummary() {
     container.append(row);
   });
 
-  $("#order-total").textContent = orderTotal() ? money.format(orderTotal()) : "By email";
+  const total = $("#order-total");
+  if (total) total.textContent = orderTotal() ? money.format(orderTotal()) : "By email";
   totalRow.hidden = false;
   clearButton.hidden = false;
 }
 
 function renderDrawer() {
   const container = $("#drawer-items");
+  if (!container) return;
+  const drawerTotal = $("#drawer-total");
   const entries = orderEntries();
 
   if (!entries.length) {
     container.innerHTML = `
       <p>Your list is empty. Tap the <strong>+</strong> on anything in the collection,
       or just describe your idea in the order form — that works beautifully too.</p>`;
-    $("#drawer-total").textContent = money.format(0);
+    if (drawerTotal) drawerTotal.textContent = money.format(0);
     return;
   }
 
@@ -265,7 +272,7 @@ function renderDrawer() {
     container.append(row);
   });
 
-  $("#drawer-total").textContent = orderTotal() ? money.format(orderTotal()) : "By email";
+  if (drawerTotal) drawerTotal.textContent = orderTotal() ? money.format(orderTotal()) : "By email";
 }
 
 function renderOrder() {
@@ -276,36 +283,41 @@ function renderOrder() {
 
   const count = orderCount();
   const badge = $("#bag-count");
-  badge.textContent = count;
-  badge.hidden = count === 0;
-  $("#bag-button").setAttribute(
-    "aria-label",
-    count ? `My order — ${count} ${count === 1 ? "item" : "items"}, view your order list` : "My order — view your order list"
-  );
+  if (badge) {
+    badge.textContent = count;
+    badge.hidden = count === 0;
+  }
+  const bagButton = $("#bag-button");
+  if (bagButton) {
+    bagButton.setAttribute(
+      "aria-label",
+      count ? `My order — ${count} ${count === 1 ? "item" : "items"}, view your order list` : "My order — view your order list"
+    );
+  }
 }
 
 /* ---------------------------------------------------------
    Order interactions
    --------------------------------------------------------- */
-$("#product-grid").addEventListener("click", (event) => {
+$("#product-grid")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-add]");
   if (button) addToOrder(button.dataset.add);
 });
 
-$("#form-items").addEventListener("change", (event) => {
+$("#form-items")?.addEventListener("change", (event) => {
   const checkbox = event.target.closest("[data-check]");
   if (!checkbox) return;
   setQuantity(checkbox.dataset.check, checkbox.checked ? 1 : 0);
 });
 
-$("#form-items").addEventListener("click", (event) => {
+$("#form-items")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-step]");
   if (!button) return;
   event.preventDefault();
   setQuantity(button.dataset.id, (order.get(button.dataset.id) || 0) + Number(button.dataset.step));
 });
 
-$("#drawer-items").addEventListener("click", (event) => {
+$("#drawer-items")?.addEventListener("click", (event) => {
   const stepButton = event.target.closest("[data-step]");
   if (stepButton) {
     setQuantity(stepButton.dataset.id, (order.get(stepButton.dataset.id) || 0) + Number(stepButton.dataset.step));
@@ -315,7 +327,7 @@ $("#drawer-items").addEventListener("click", (event) => {
   if (removeButton) setQuantity(removeButton.dataset.remove, 0);
 });
 
-$("#clear-order").addEventListener("click", () => {
+$("#clear-order")?.addEventListener("click", () => {
   order.clear();
   renderOrder();
   showToast("Your order list has been cleared");
@@ -329,11 +341,15 @@ const drawerBackdrop = $("#drawer-backdrop");
 let lastFocused = null;
 
 function updateBodyLock() {
-  const locked = !drawer.hidden || !$("#lightbox").hidden || $("#primary-nav").classList.contains("is-open");
+  const locked =
+    (drawer && !drawer.hidden) ||
+    (lightbox && !lightbox.hidden) ||
+    (primaryNav && primaryNav.classList.contains("is-open"));
   document.body.style.overflow = locked ? "hidden" : "";
 }
 
 function openDrawer() {
+  if (!drawer || !drawerBackdrop) return;
   lastFocused = document.activeElement;
   drawer.hidden = false;
   drawerBackdrop.hidden = false;
@@ -341,24 +357,24 @@ function openDrawer() {
   updateBodyLock();
   requestAnimationFrame(() => {
     drawer.classList.add("is-open");
-    $("#drawer-close").focus();
+    $("#drawer-close")?.focus();
   });
 }
 
 function closeDrawer(restoreFocus = true) {
-  if (drawer.hidden) return;
+  if (!drawer || drawer.hidden) return;
   drawer.classList.remove("is-open");
   drawer.setAttribute("aria-hidden", "true");
-  drawerBackdrop.hidden = true;
+  if (drawerBackdrop) drawerBackdrop.hidden = true;
   updateBodyLock();
   setTimeout(() => { drawer.hidden = true; }, 360);
   if (restoreFocus && lastFocused) lastFocused.focus();
 }
 
-$("#bag-button").addEventListener("click", openDrawer);
-$("#drawer-close").addEventListener("click", () => closeDrawer());
-drawerBackdrop.addEventListener("click", () => closeDrawer());
-$("#drawer-checkout").addEventListener("click", () => closeDrawer(false));
+$("#bag-button")?.addEventListener("click", openDrawer);
+$("#drawer-close")?.addEventListener("click", () => closeDrawer());
+drawerBackdrop?.addEventListener("click", () => closeDrawer());
+$("#drawer-checkout")?.addEventListener("click", () => closeDrawer(false));
 
 /* ---------------------------------------------------------
    Mobile navigation
@@ -367,25 +383,27 @@ const navToggle = $("#nav-toggle");
 const primaryNav = $("#primary-nav");
 
 function closeNav() {
+  if (!primaryNav || !navToggle) return;
   primaryNav.classList.remove("is-open");
   navToggle.setAttribute("aria-expanded", "false");
   navToggle.setAttribute("aria-label", "Open menu");
   updateBodyLock();
 }
 
-navToggle.addEventListener("click", () => {
+navToggle?.addEventListener("click", () => {
+  if (!primaryNav || !navToggle) return;
   const open = primaryNav.classList.toggle("is-open");
   navToggle.setAttribute("aria-expanded", String(open));
   navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   updateBodyLock();
 });
 
-primaryNav.addEventListener("click", (event) => {
+primaryNav?.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeNav();
 });
 
 document.addEventListener("click", (event) => {
-  if (!primaryNav.classList.contains("is-open")) return;
+  if (!primaryNav?.classList.contains("is-open")) return;
   if (!event.target.closest("#primary-nav, #nav-toggle")) closeNav();
 });
 
@@ -417,25 +435,31 @@ function visibleTiles() {
 }
 
 function showLightboxImage(index) {
+  if (!lightbox) return;
   const list = visibleTiles();
   if (!list.length) return;
   lightboxIndex = (index + list.length) % list.length;
   const tile = list[lightboxIndex];
-  $("#lightbox-img").src = tile.dataset.full;
-  $("#lightbox-img").alt = $("img", tile)?.alt || "";
-  $("#lightbox-caption").textContent = tile.dataset.caption || "";
+  const img = $("#lightbox-img");
+  if (img) {
+    img.src = tile.dataset.full;
+    img.alt = $("img", tile)?.alt || "";
+  }
+  const caption = $("#lightbox-caption");
+  if (caption) caption.textContent = tile.dataset.caption || "";
 }
 
 function openLightbox(index) {
+  if (!lightbox) return;
   lastFocused = document.activeElement;
   lightbox.hidden = false;
   updateBodyLock();
   showLightboxImage(index);
-  $("#lightbox-close").focus();
+  $("#lightbox-close")?.focus();
 }
 
 function closeLightbox() {
-  if (lightbox.hidden) return;
+  if (!lightbox || lightbox.hidden) return;
   lightbox.hidden = true;
   updateBodyLock();
   if (lastFocused) lastFocused.focus();
@@ -445,23 +469,23 @@ tiles.forEach((tile) => {
   tile.addEventListener("click", () => openLightbox(visibleTiles().indexOf(tile)));
 });
 
-$("#lightbox-close").addEventListener("click", closeLightbox);
-$("#lightbox-prev").addEventListener("click", () => showLightboxImage(lightboxIndex - 1));
-$("#lightbox-next").addEventListener("click", () => showLightboxImage(lightboxIndex + 1));
-lightbox.addEventListener("click", (event) => {
+$("#lightbox-close")?.addEventListener("click", closeLightbox);
+$("#lightbox-prev")?.addEventListener("click", () => showLightboxImage(lightboxIndex - 1));
+$("#lightbox-next")?.addEventListener("click", () => showLightboxImage(lightboxIndex + 1));
+lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox || event.target.closest("figure") === null) closeLightbox();
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
-  if (!lightbox.hidden) closeLightbox();
-  else if (!drawer.hidden) closeDrawer();
+  if (lightbox && !lightbox.hidden) closeLightbox();
+  else if (drawer && !drawer.hidden) closeDrawer();
   else closeNav();
-  if (primaryNav.classList.contains("is-open")) closeNav();
+  if (primaryNav?.classList.contains("is-open")) closeNav();
 });
 
 document.addEventListener("keydown", (event) => {
-  if (lightbox.hidden) return;
+  if (!lightbox || lightbox.hidden) return;
   if (event.key === "ArrowLeft") showLightboxImage(lightboxIndex - 1);
   if (event.key === "ArrowRight") showLightboxImage(lightboxIndex + 1);
 });
@@ -474,12 +498,14 @@ const statusBox = $("#form-status");
 const submitButton = $("#submit-btn");
 
 function setStatus(message, type) {
+  if (!statusBox) return;
   statusBox.textContent = message;
   statusBox.className = `form-status is-${type}`;
   statusBox.hidden = false;
 }
 
 function clearErrors() {
+  if (!form) return;
   $$(".field__error", form).forEach((el) => { el.textContent = ""; });
   $$(".field", form).forEach((el) => el.classList.remove("has-error"));
 }
@@ -572,18 +598,22 @@ function buildPayload() {
 
 function prepareRequest() {
   if (!validateForm()) return null;
-  $("#items-input").value = itemLines().join("\n");
+  const itemsInput = $("#items-input");
+  if (itemsInput) itemsInput.value = itemLines().join("\n");
   return buildDetails();
 }
 
-form.addEventListener("submit", async (event) => {
+form?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!form || !statusBox) return;
   const details = prepareRequest();
   if (!details) return;
 
   statusBox.hidden = true;
-  submitButton.disabled = true;
-  $("span", submitButton).textContent = "Sending…";
+  if (submitButton) {
+    submitButton.disabled = true;
+    $("span", submitButton).textContent = "Sending…";
+  }
 
   if (!CONFIG.orderEndpoint) {
     const subject = encodeURIComponent(`Order request — ${CONFIG.siteName}`);
@@ -592,8 +622,10 @@ form.addEventListener("submit", async (event) => {
       `Your email app should open with the request ready to send. If nothing happens, email ${CONFIG.contactEmail} directly or use “Copy details instead”.`,
       "success"
     );
-    submitButton.disabled = false;
-    $("span", submitButton).textContent = "Send my order request";
+    if (submitButton) {
+      submitButton.disabled = false;
+      $("span", submitButton).textContent = "Send my order request";
+    }
     return;
   }
 
@@ -618,12 +650,14 @@ form.addEventListener("submit", async (event) => {
     );
     console.error(error);
   } finally {
-    submitButton.disabled = false;
-    $("span", submitButton).textContent = "Send my order request";
+    if (submitButton) {
+      submitButton.disabled = false;
+      $("span", submitButton).textContent = "Send my order request";
+    }
   }
 });
 
-$("#copy-order").addEventListener("click", async () => {
+$("#copy-order")?.addEventListener("click", async () => {
   await copyText(buildDetails());
   showToast("Order details copied — paste them into an email or message");
 });
@@ -636,6 +670,91 @@ $("#copy-cashtag")?.addEventListener("click", async () => {
 });
 
 /* ---------------------------------------------------------
+   Testimonial submissions
+   --------------------------------------------------------- */
+const testimonialForm = $("#testimonial-form");
+const testimonialStatus = $("#testimonial-status");
+
+function setTestimonialStatus(message, type) {
+  if (!testimonialStatus) return;
+  testimonialStatus.textContent = message;
+  testimonialStatus.className = `form-status is-${type}`;
+  testimonialStatus.hidden = false;
+}
+
+function clearTestimonialErrors() {
+  if (!testimonialForm) return;
+  $$(".field__error", testimonialForm).forEach((el) => { el.textContent = ""; });
+  $$(".field, .check-field", testimonialForm).forEach((el) => el.classList.remove("has-error"));
+}
+
+function showTestimonialError(input, message) {
+  if (!input || !testimonialForm) return;
+  const error = testimonialForm.querySelector(`[data-error-for="${input.id}"]`);
+  if (error) error.textContent = message;
+  input.closest(".field, .check-field")?.classList.add("has-error");
+}
+
+function prepareTestimonial() {
+  if (!testimonialForm) return null;
+  clearTestimonialErrors();
+
+  const nameInput = $("#testimonial-name");
+  const wordsInput = $("#testimonial-words");
+  const permission = $("#testimonial-permission");
+  let firstInvalid = null;
+
+  if (nameInput && nameInput.value.trim().length < 2) {
+    showTestimonialError(nameInput, "Please add a name or initials.");
+    firstInvalid = firstInvalid || nameInput;
+  }
+  if (wordsInput && wordsInput.value.trim().length < 8) {
+    showTestimonialError(wordsInput, "Please write a few words about your piece.");
+    firstInvalid = firstInvalid || wordsInput;
+  }
+  if (permission && !permission.checked) {
+    showTestimonialError(permission, "Please confirm I can share your note before publishing it.");
+    firstInvalid = firstInvalid || permission;
+  }
+  if (firstInvalid) {
+    setTestimonialStatus("Just one or two details need a second look.", "error");
+    firstInvalid.focus();
+    return null;
+  }
+
+  return [
+    `KIND WORDS — ${CONFIG.siteName}`,
+    "",
+    `Shared by: ${nameInput?.value.trim() || "(not provided)"}`,
+    `Piece / order: ${$("#testimonial-piece")?.value.trim() || "(not specified)"}`,
+    "",
+    wordsInput?.value.trim() || "(none)",
+    "",
+    "Permission to publish: yes",
+  ].join("\n");
+}
+
+testimonialForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const details = prepareTestimonial();
+  if (!details) return;
+
+  const subject = encodeURIComponent(`Kind words for ${CONFIG.siteName}`);
+  window.location.href = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${encodeURIComponent(details)}`;
+  setTestimonialStatus(
+    `Your email app should open with your note ready to send. If nothing happens, email ${CONFIG.contactEmail} directly or use “Copy note instead”.`,
+    "success"
+  );
+});
+
+$("#copy-testimonial")?.addEventListener("click", async () => {
+  const details = prepareTestimonial();
+  if (!details) return;
+  await copyText(details);
+  showToast("Kind words copied — paste them into an email or message");
+});
+
+/* ---------------------------------------------------------
    Scroll reveal + year
    --------------------------------------------------------- */
 function setupReveal() {
@@ -643,8 +762,8 @@ function setupReveal() {
   document.documentElement.classList.add("js-reveal");
   const targets = $$(
     ".hero__copy, .hero__art, .section-head, .product-card, .gallery-tile, " +
-    ".about__art, .about__copy, .step, .order-summary, .order-form-wrap, " +
-    ".faq__list, .contact-cta__card"
+    ".about__art, .about__copy, .step, .policy-card, .order-summary, .order-form-wrap, " +
+    ".faq__list, .testimonial-list, .testimonial-form, .contact-cta__card"
   );
   const observer = new IntersectionObserver(
     (entries) => {
@@ -667,4 +786,5 @@ function setupReveal() {
 applyConfig();
 renderOrder();
 setupReveal();
-$("#year").textContent = new Date().getFullYear();
+const year = $("#year");
+if (year) year.textContent = new Date().getFullYear();
