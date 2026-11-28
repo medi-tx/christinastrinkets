@@ -7,7 +7,7 @@
   <rect width="800" height="1000" fill="url(#dots)"/>
   <ellipse cx="400" cy="840" rx="230" ry="40" fill="#8a6a49" opacity=".15"/>
   <path d="M306 520 q-10 250 20 290 q74 40 148 0 q30 -40 20 -290 Z" fill="#f3e6cd" stroke="#b79c74" stroke-width="8" stroke-linejoin="round"/>
-  <path d="M160 540 Q172 274 400 274 Q628 274 640 540 Q520 590 400 590 Q280 590 160 540 Z" fill="#b5624a" stroke="#8e4635" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M160 540 Q172 274 400 274 Q628 274 640 540 Q520 590 400 590 Q280 590 160 540 Z" fill="#F89A8E" stroke="#d97d73" stroke-width="8" stroke-linejoin="round"/>
   <ellipse cx="278" cy="424" rx="48" ry="36" fill="#fff5e2" transform="rotate(-18 278 424)"/>
   <ellipse cx="486" cy="380" rx="40" ry="30" fill="#fff5e2" transform="rotate(16 486 380)"/>
   <ellipse cx="552" cy="490" rx="34" ry="26" fill="#fff5e2" transform="rotate(28 552 490)"/>

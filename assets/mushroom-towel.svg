@@ -11,12 +11,12 @@
   <rect width="800" height="1000" fill="url(#bg)"/>
   <circle cx="662" cy="158" r="86" fill="#d8a94b" opacity=".22"/>
   <circle cx="132" cy="800" r="110" fill="#8fa06a" opacity=".16"/>
-  <path d="M322 196 Q400 62 478 196" fill="none" stroke="#b5624a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M322 196 Q400 62 478 196" fill="none" stroke="#F89A8E" stroke-width="20" stroke-linecap="round"/>
   <path d="M168 188 h464 v606 q0 62 -62 62 H230 q-62 0 -62 -62 Z" fill="#fdf8ec" stroke="#c9b994" stroke-width="7"/>
   <path d="M192 212 h416 v582 q0 38 -38 38 H230 q-38 0 -38 -38 Z" fill="url(#stitch)" opacity=".9"/>
   <g transform="translate(400 514)">
     <path d="M-58 6 q-8 142 14 176 q44 26 88 0 q22 -34 14 -176 Z" fill="#f2e4cb" stroke="#b79c74" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M-158 18 Q-146 -168 0 -168 Q146 -168 158 18 Q80 56 0 56 Q-80 56 -158 18 Z" fill="#b5624a" stroke="#8e4635" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-158 18 Q-146 -168 0 -168 Q146 -168 158 18 Q80 56 0 56 Q-80 56 -158 18 Z" fill="#F89A8E" stroke="#d97d73" stroke-width="7" stroke-linejoin="round"/>
     <ellipse cx="-62" cy="-78" rx="31" ry="23" fill="#fff5e2" transform="rotate(-20 -62 -78)"/>
     <ellipse cx="28" cy="-108" rx="26" ry="20" fill="#fff5e2" transform="rotate(14 28 -108)"/>
     <ellipse cx="92" cy="-38" rx="24" ry="18" fill="#fff5e2" transform="rotate(28 92 -38)"/>

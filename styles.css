@@ -221,7 +221,7 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
   place-items: center;
   transform: rotate(-6deg);
 }
-.brand__mark svg { width: 26px; height: 26px; }
+.brand__mark svg { width: 26px; height: 26px; color: var(--coral); }
 .brand__name {
   font-family: var(--font-display);
   font-size: 19px;
@@ -375,7 +375,7 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
   box-shadow: var(--shadow-sm);
   border: 3px dashed rgba(47, 58, 37, .35);
 }
-.hero__badge svg { width: 34px; height: 34px; }
+.hero__badge svg { width: 34px; height: 34px; color: var(--coral); }
 .hero__badge span {
   font-family: var(--font-display);
   font-size: 17px;
@@ -884,7 +884,7 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
   border-radius: 32px;
   padding: 88px 40px;
 }
-.contact-cta__mushroom { position: absolute; right: 5%; top: 8%; width: 170px; height: 170px; color: var(--cream); opacity: .07; transform: rotate(-14deg); }
+.contact-cta__mushroom { position: absolute; right: 5%; top: 8%; width: 170px; height: 170px; color: var(--coral); opacity: .14; transform: rotate(-14deg); }
 .contact-cta h2 { color: var(--cream); font-size: clamp(2.2rem, 4.2vw, 3.5rem); line-height: 1.12; }
 .contact-cta h2 em { color: var(--coral); }
 .contact-cta__card > p:not(.eyebrow) { max-width: 540px; margin: 18px auto 0; color: rgba(247, 242, 229, .78); }
@@ -897,7 +897,7 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--olive-900); color: var(--cream); padding: 72px 0 26px; }
 .footer__inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; }
-.brand--footer .brand__mark { background: var(--mustard); color: var(--olive-900); }
+.brand--footer .brand__mark { background: var(--mustard); color: var(--coral); }
 .brand--footer .brand__name { color: var(--cream); }
 .footer__brand p { max-width: 330px; margin: 20px 0 0; color: rgba(247, 242, 229, .62); font-size: 14px; line-height: 1.75; }
 .footer__links h3 { color: var(--mustard); font-family: var(--font-body); font-size: 11.5px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; margin: 4px 0 18px; }
