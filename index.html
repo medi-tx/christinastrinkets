@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handmade by Christina — Crochet, Art &amp; Cozy Little Things</title>
+  <meta name="description" content="Hand-crocheted towels, gifts and hand-painted paint-by-number pieces, made in small batches with love. Browse the portfolio and send a custom order request.">
+  <meta name="theme-color" content="#3d4a2e">
+  <meta property="og:title" content="Handmade by Christina — Crochet, Art & Cozy Little Things">
+  <meta property="og:description" content="Hand-crocheted towels, gifts and hand-painted paint-by-number pieces, made in small batches with love.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/mushroom-towel.svg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,50,1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Reusable icons -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mushroom" viewBox="0 0 48 48">
+      <path d="M20 27c-1 8-1 13 1 16a7 7 0 0 0 14 0c2-3 2-8 1-16Z" fill="currentColor" opacity=".55"/>
+      <path d="M6 27C7 12 15 5 27 5s20 7 21 22c-8 5-14 6-21 6S14 32 6 27Z" fill="currentColor"/>
+      <circle cx="19" cy="18" r="3.4" fill="#f7f2e5"/><circle cx="32" cy="14" r="2.8" fill="#f7f2e5"/><circle cx="37" cy="23" r="2.4" fill="#f7f2e5"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.4-8 10-8 10Z" fill="currentColor"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c.8 6 2 7.2 8 8-6 .8-7.2 2-8 8-.8-6-2-7.2-8-8 6-.8 7.2-2 8-8Z" fill="currentColor"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="5.5" rx="3" ry="4.5"/><ellipse cx="18.5" cy="12" rx="4.5" ry="3"/><ellipse cx="12" cy="18.5" rx="3" ry="4.5"/><ellipse cx="5.5" cy="12" rx="4.5" ry="3"/></g><circle cx="12" cy="12" r="3" fill="#d8a94b"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m14 6 4 4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="announce">
+      <svg class="announce__icon"><use href="#i-flower"/></svg>
+      <span>Handmade in small batches &middot; Every order is made just for you</span>
+      <svg class="announce__icon"><use href="#i-flower"/></svg>
+    </div>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Handmade by Christina — home">
+        <span class="brand__mark"><svg><use href="#i-mushroom"/></svg></span>
+        <span class="brand__name" data-config="siteName">Handmade by Christina</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <a href="#collection">The collection</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#local">Local</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--olive btn--sm" href="#order">Start an order</a>
+      </nav>
+
+      <button class="bag-button" id="bag-button" type="button" aria-label="My order — view your order list">
+        <svg><use href="#i-heart"/></svg>
+        <span class="bag-button__label">My order</span>
+        <span class="bag-button__count" id="bag-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><svg><use href="#i-sparkle"/></svg> Crochet &middot; Paint by numbers &middot; Little treasures</p>
+          <h1>Cozy things, <em>made slowly</em> &amp; made by hand.</h1>
+          <p class="hero__lead">Soft hand-crocheted towels, cheerful little mushrooms, and paint-by-number pieces painted by hand — made slowly, one piece at a time. Most crochet pieces can be made in whatever colors you love.</p>
+          <div class="hero__actions">
+            <a class="btn btn--olive" href="#collection">Browse the collection <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#portfolio">See the portfolio</a>
+          </div>
+          <ul class="hero__points">
+            <li><svg><use href="#i-check"/></svg> Made to order</li>
+            <li><svg><use href="#i-check"/></svg> Custom colors welcome</li>
+            <li><svg><use href="#i-check"/></svg> Gift-wrapped with love</li>
+          </ul>
+        </div>
+
+        <div class="hero__art" aria-label="A collage of handmade crochet and painted pieces">
+          <div class="hero__shape"></div>
+          <div class="hero__photo hero__photo--main">
+            <img src="assets/photo-0711.jpg" alt="Handmade crochet trash bag holder by Christina">
+          </div>
+          <div class="hero__photo hero__photo--small hero__photo--small-a">
+            <img src="assets/photo-0715.jpg" alt="Custom color crochet hanging dish towel by Christina">
+          </div>
+          <div class="hero__photo hero__photo--small hero__photo--small-b">
+            <img src="assets/photo-0716.jpg" alt="Custom design crochet hanging dish towels by Christina">
+          </div>
+          <div class="hero__badge"><svg><use href="#i-mushroom"/></svg><span>hand<br>made</span></div>
+          <svg class="hero__squiggle" viewBox="0 0 220 40" aria-hidden="true"><path d="M3 28c40-22 74-22 108-4s70 16 106-8" fill="none" stroke="#b5624a" stroke-width="5" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 46C180 4 360 4 540 40s360 50 540 8 250-30 360-2v44H0Z" fill="var(--cream)"/></svg>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <div class="trust-strip">
+      <div class="container trust-strip__inner">
+        <span><svg><use href="#i-flower"/></svg> Small-batch &amp; slow-made</span>
+        <span><svg><use href="#i-heart"/></svg> Crochet &amp; hand-painted art</span>
+        <span><svg><use href="#i-sparkle"/></svg> Thoughtful gifts</span>
+        <span><svg><use href="#i-mushroom"/></svg> Warm, earthy, woodland vibes</span>
+      </div>
+    </div>
+
+    <!-- COLLECTION -->
+    <section class="section section--collection" id="collection">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow eyebrow--clay">01 / The collection</p>
+            <h2>Little things with <em>a lot of heart</em></h2>
+          </div>
+          <p class="section-head__text">Add your favorites to the order list and tell me what you have in mind. I'll confirm the price and shipping, then you can pay with <strong>Cash App</strong>.</p>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-id="mushroom-towel" data-name="Trash Bag Holder" data-price="20" data-image="assets/photo-0711.jpg">
+            <div class="product-card__media">
+              <img src="assets/photo-0711.jpg" alt="Handmade crochet trash bag holder by Christina" loading="lazy">
+              <span class="chip chip--coral">Home decor</span>
+              <button class="add-btn" type="button" data-add="mushroom-towel" aria-label="Add Trash Bag Holder to your order"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="product-card__body">
+              <h3>Trash Bag Holder</h3>
+              <p>A clever handmade holder for spare bags — practical, cheerful and made to last.</p>
+              <div class="product-card__foot"><span><strong>$20</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom colors</span></div>
+              <a class="pay-btn" href="#order">Request this</a>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="daisy-cloths" data-name="Crochet Hanging Towels" data-price="30" data-image="assets/photo-0712.jpg">
+            <div class="product-card__media">
+              <img src="assets/photo-0712.jpg" alt="Handmade crochet hanging towels by Christina" loading="lazy">
+              <span class="chip">Crochet</span>
+              <button class="add-btn" type="button" data-add="daisy-cloths" aria-label="Add Crochet Hanging Towels to your order"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="product-card__body">
+              <h3>Crochet Hanging Towels</h3>
+              <p>Soft hanging towels, crocheted by hand for the kitchen or bathroom.</p>
+              <div class="product-card__foot"><span><strong>$30</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom colors</span></div>
+              <a class="pay-btn" href="#order">Request this</a>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="flower-towel" data-name="Crochet Hanging Dish Towel" data-price="15" data-image="assets/photo-0713.jpg">
+            <div class="product-card__media">
+              <img src="assets/photo-0713.jpg" alt="Handmade crochet hanging dish towel by Christina" loading="lazy">
+              <span class="chip">Crochet</span>
+              <button class="add-btn" type="button" data-add="flower-towel" aria-label="Add Crochet Hanging Dish Towel to your order"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="product-card__body">
+              <h3>Crochet Hanging Dish Towel</h3>
+              <p>A handy dish towel with a loop to hang right where you need it.</p>
+              <div class="product-card__foot"><span><strong>$15</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom colors</span></div>
+              <a class="pay-btn" href="#order">Request this</a>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="wall-hanging" data-name="Custom Color Hanging Dish Towel" data-price="15" data-image="assets/photo-0715.jpg">
+            <div class="product-card__media">
+              <img src="assets/photo-0715.jpg" alt="Custom color crochet hanging dish towel by Christina" loading="lazy">
+              <span class="chip">Crochet</span>
+              <button class="add-btn" type="button" data-add="wall-hanging" aria-label="Add Custom Color Hanging Dish Towel to your order"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="product-card__body">
+              <h3>Custom Color Hanging Dish Towel</h3>
+              <p>Pick your favorite color and I'll crochet it just for you.</p>
+              <div class="product-card__foot"><span><strong>$15</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom colors</span></div>
+              <a class="pay-btn" href="#order">Request this</a>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="mushroom-plush" data-name="Custom Design Hanging Dish Towels" data-price="15" data-image="assets/photo-0716.jpg">
+            <div class="product-card__media">
+              <img src="assets/photo-0716.jpg" alt="Custom design crochet hanging dish towels by Christina" loading="lazy">
+              <span class="chip">Crochet</span>
+              <button class="add-btn" type="button" data-add="mushroom-plush" aria-label="Add Custom Design Hanging Dish Towels to your order"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="product-card__body">
+              <h3>Custom Design Hanging Dish Towels</h3>
+              <p>Your own design, crocheted into a practical little towel.</p>
+              <div class="product-card__foot"><span><strong>$15</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom design</span></div>
+              <a class="pay-btn" href="#order">Request this</a>
+            </div>
+          </article>
+
+          <article class="product-card product-card--art" data-id="forest-painting" data-name="Paint-by-Number Artwork" data-price="0" data-image="assets/painting-1.jpg">
+            <div class="product-card__media">
+              <img src="assets/painting-1.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy">
+              <span class="chip chip--coral">Painted art</span>
+              <button class="add-btn" type="button" data-add="forest-painting" aria-label="Add Paint-by-Number Artwork to your order"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="product-card__body">
+              <h3>Paint-by-Number Artwork</h3>
+              <p>Paint-by-number pieces painted by hand by Christina. See the portfolio for more finished works.</p>
+              <div class="product-card__foot"><span><strong>Price on request</strong></span><span class="dotted-line"></span><span class="product-card__tag">Hand painted</span></div>
+              <a class="pay-btn" href="#order">Request this</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="collection-note">
+          <svg><use href="#i-mushroom"/></svg>
+          <p>Don't see exactly what you're after? <a href="#order">Tell me what you have in mind</a> — custom pieces are my favorite thing to make.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section section--portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow eyebrow--clay">02 / Portfolio</p>
+            <h2>Things I've <em>made &amp; painted</em></h2>
+          </div>
+          <p class="section-head__text">A little look at recent work — crochet pieces, Christmas dish towels, paint-by-number pieces Christina has finished, and bits and bobs in between. Tap any image for a closer look.</p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filter portfolio">
+          <button class="filter is-active" type="button" role="tab" aria-selected="true" data-filter="all">Everything</button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="crochet">Crochet</button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="painting">Painting</button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="gifts">Gifts &amp; decor</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+          <button class="gallery-tile" type="button" data-category="crochet gifts" data-full="assets/christmas-towel-1.jpg" data-caption="Christmas dish towel — handmade crochet" aria-label="View Christmas dish towel">
+            <img src="assets/christmas-towel-1.jpg" alt="Handmade crochet Christmas dish towel by Christina" loading="lazy"><span class="gallery-tile__label">Christmas dish towel</span>
+          </button>
+          <button class="gallery-tile" type="button" data-category="crochet gifts" data-full="assets/christmas-towel-2.jpg" data-caption="Christmas dish towels — handmade crochet" aria-label="View Christmas dish towels">
+            <img src="assets/christmas-towel-2.jpg" alt="Handmade crochet Christmas dish towels by Christina" loading="lazy"><span class="gallery-tile__label">Christmas towels</span>
+          </button>
+          <button class="gallery-tile gallery-tile--tall" type="button" data-category="crochet" data-full="assets/photo-0711.jpg" data-caption="Trash bag holder — handmade crochet" aria-label="View trash bag holder">
+            <img src="assets/photo-0711.jpg" alt="Handmade crochet trash bag holder by Christina" loading="lazy"><span class="gallery-tile__label">Trash bag holder</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-1.jpg" data-caption="Painted piece 1 — paint-by-number, painted by Christina" aria-label="View painted piece 1">
+            <img src="assets/painting-1.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 1</span>
+          </button>
+          <button class="gallery-tile" type="button" data-category="gifts" data-full="assets/photo-0715.jpg" data-caption="Custom color hanging dish towel — crochet" aria-label="View custom color hanging dish towel">
+            <img src="assets/photo-0715.jpg" alt="Custom color crochet hanging dish towel by Christina" loading="lazy"><span class="gallery-tile__label">Custom color towel</span>
+          </button>
+          <button class="gallery-tile" type="button" data-category="crochet" data-full="assets/photo-0712.jpg" data-caption="Crochet hanging towels" aria-label="View crochet hanging towels">
+            <img src="assets/photo-0712.jpg" alt="Handmade crochet hanging towels by Christina" loading="lazy"><span class="gallery-tile__label">Hanging towels</span>
+          </button>
+          <button class="gallery-tile gallery-tile--wide gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-2.jpg" data-caption="Painted piece 2 — paint-by-number, painted by Christina" aria-label="View painted piece 2">
+            <img src="assets/painting-2.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 2</span>
+          </button>
+          <button class="gallery-tile" type="button" data-category="gifts" data-full="assets/photo-0716.jpg" data-caption="Custom design hanging dish towels — crochet" aria-label="View custom design hanging dish towels">
+            <img src="assets/photo-0716.jpg" alt="Custom design crochet hanging dish towels by Christina" loading="lazy"><span class="gallery-tile__label">Custom design towels</span>
+          </button>
+          <button class="gallery-tile gallery-tile--tall" type="button" data-category="gifts" data-full="assets/photo-0713.jpg" data-caption="Crochet hanging dish towel" aria-label="View crochet hanging dish towel">
+            <img src="assets/photo-0713.jpg" alt="Handmade crochet hanging dish towel by Christina" loading="lazy"><span class="gallery-tile__label">Dish towel</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-3.jpg" data-caption="Painted piece 3 — paint-by-number, painted by Christina" aria-label="View painted piece 3">
+            <img src="assets/painting-3.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 3</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-4.jpg" data-caption="Painted piece 4 — paint-by-number, painted by Christina" aria-label="View painted piece 4">
+            <img src="assets/painting-4.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 4</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-5.jpg" data-caption="Painted piece 5 — paint-by-number, painted by Christina" aria-label="View painted piece 5">
+            <img src="assets/painting-5.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 5</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-6.jpg" data-caption="Painted piece 6 — paint-by-number, painted by Christina" aria-label="View painted piece 6">
+            <img src="assets/painting-6.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 6</span>
+          </button>
+          <button class="gallery-tile gallery-tile--art" type="button" data-category="painting" data-full="assets/painting-7.jpg" data-caption="Painted piece 7 — paint-by-number, painted by Christina" aria-label="View painted piece 7">
+            <img src="assets/painting-7.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy"><span class="gallery-tile__label">Painted piece 7</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section--about" id="about">
+      <div class="container about__inner">
+        <div class="about__art">
+          <div class="about__frame about__frame--main"><img src="assets/painting-2.jpg" alt="Paint-by-number piece painted by Christina" loading="lazy"></div>
+          <div class="about__frame about__frame--small"><img src="assets/painting-3.jpg" alt="Another painted piece by Christina" loading="lazy"></div>
+          <div class="about__stamp"><svg><use href="#i-heart"/></svg><span>made with<br>love</span></div>
+        </div>
+        <div class="about__copy">
+          <p class="eyebrow eyebrow--clay">03 / Meet the maker</p>
+          <h2>Hi, I'm <em data-config="makerName">Christina</em></h2>
+          <p>I'm a crocheter who also loves sitting down with a paint-by-number kit. I believe the best things are the ones made slowly, with your hands and a little bit of soul. What started as a cozy hobby turned into a small collection of towels, gifts and hand-painted pieces that I'm so excited to share.</p>
+          <p>Everything here is made in small batches from my little studio — usually with a cup of tea, a cat nearby, and way too many colors of yarn. This is a Christian-owned business, and I'm a woman who loves the Lord — I'm so grateful to do this work and to share it with you. If you have an idea in mind, I'd love to hear it.</p>
+          <ul class="about__list">
+            <li><svg><use href="#i-check"/></svg> Soft, durable cotton yarns &amp; quality paints</li>
+            <li><svg><use href="#i-check"/></svg> Custom colors, sizes and little details</li>
+            <li><svg><use href="#i-check"/></svg> Thoughtfully packed, perfect for gifting</li>
+          </ul>
+          <p class="signature">with love, <span data-config="makerName">Christina</span> <svg><use href="#i-flower"/></svg></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section--process">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--clay">04 / How it works</p>
+          <h2>From your idea to <em>their hands</em></h2>
+          <p class="section-head__text">Pick a piece or dream up your own, fill out the little order form, then use the Cash App button right here on the site once I've confirmed the details.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step__num">01</span>
+            <span class="step__icon"><svg><use href="#i-flower"/></svg></span>
+            <h3>Pick your pieces</h3>
+            <p>Browse the collection and add anything you love to your order list. Custom ideas are always welcome.</p>
+          </div>
+          <div class="step">
+            <span class="step__num">02</span>
+            <span class="step__icon"><svg><use href="#i-mail"/></svg></span>
+            <h3>Fill out the form</h3>
+            <p>Send your details, colors and any special requests. I'll reply with the final price and timing — the Cash App button and $cashtag are right here on this page when you're ready.</p>
+          </div>
+          <div class="step">
+            <span class="step__num">03</span>
+            <span class="step__icon"><svg><use href="#i-heart"/></svg></span>
+            <h3>Pay &amp; it's yours</h3>
+            <p>Pay with Cash App, then I stitch or paint your piece, pack it up with care, and get it on its way to you (or your lucky recipient).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section class="section section--order" id="order">
+      <div class="container order__inner">
+        <div class="order__intro">
+          <p class="eyebrow eyebrow--clay">05 / Place an order</p>
+          <h2>Let's make <em>something lovely</em></h2>
+          <p>Tell me what you'd like below — a listed piece, a custom idea, or a little bundle. I'll reply with the final price and shipping, then you pay with <strong>Cash App</strong>. Nothing is charged on this website.</p>
+
+          <div class="order-summary">
+            <div class="order-summary__head">
+              <h3>Your order list</h3>
+              <button class="text-btn" id="clear-order" type="button" hidden>Clear all</button>
+            </div>
+            <div id="order-summary-items">
+              <p class="order-summary__empty">Nothing added yet — tap the <svg><use href="#i-plus"/></svg> on any piece above, or just tell me what you want in the notes.</p>
+            </div>
+            <div class="order-summary__total" id="order-summary-total" hidden>
+              <span>Estimated total</span><strong id="order-total">By email</strong>
+            </div>
+          </div>
+
+          <a class="btn btn--olive btn--full" id="cash-app-pay" href="https://cash.app/$stinakiss10" target="_blank" rel="noopener noreferrer">Pay with Cash App <svg><use href="#i-arrow"/></svg></a>
+
+          <p class="order__reassure"><svg><use href="#i-heart"/></svg> Most pieces take 1–3 weeks depending on the queue and size. I'll always confirm timing before you pay.</p>
+
+          <div class="alt-pay" id="cash-app-panel" hidden>
+            <div class="alt-pay__badge" aria-hidden="true">$</div>
+            <div class="alt-pay__copy">
+              <h3>How to pay</h3>
+              <p>Use the Pay with Cash App button above, or send money to <strong id="cash-app-tag">$cashtag</strong>, after I've confirmed your order. Add your name or order details to the payment note, then send a screenshot so I can match it up.</p>
+            </div>
+            <div class="alt-pay__actions">
+              <button class="text-btn" id="copy-cashtag" type="button">Copy $cashtag</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-form-wrap">
+          <form class="order-form" id="order-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your name <span aria-hidden="true">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Sam" required>
+                <small class="field__error" data-error-for="name"></small>
+              </div>
+              <div class="field">
+                <label for="email">Email address <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <small class="field__error" data-error-for="email"></small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number <span class="optional">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="For a quicker chat about your order">
+            </div>
+
+            <fieldset class="item-picker">
+              <legend>What would you like? <span class="optional">(optional)</span></legend>
+              <div id="form-items"><p class="muted">Add pieces from the collection above and they'll appear here — or describe your own idea in the notes below.</p></div>
+            </fieldset>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="colors">Colors or theme</label>
+                <input id="colors" name="colors" type="text" placeholder="e.g. bright and bold, soft neutrals, or anything you love">
+              </div>
+              <div class="field">
+                <label for="needed">Need it by?</label>
+                <input id="needed" name="needed" type="date">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="donation">Add a donation to support the craft? <span class="optional">(optional)</span></label>
+              <input id="donation" name="donation" type="text" placeholder="e.g. $5 — or whatever you'd like to add">
+            </div>
+
+            <div class="field">
+              <label for="notes">Anything else I should know? <span aria-hidden="true">*</span></label>
+              <textarea id="notes" name="notes" rows="5" placeholder="Tell me about sizes, a gift message, or that wild idea you've been dreaming up…" required></textarea>
+              <small class="field__error" data-error-for="notes"></small>
+            </div>
+
+            <label class="check-field">
+              <input type="checkbox" name="updates" value="yes">
+              <span>Keep me posted about new pieces and craft-y news (no spam, ever).</span>
+            </label>
+
+            <input type="hidden" name="items" id="items-input" value="">
+            <input type="hidden" name="source" id="source-input" value="Website order form">
+
+            <div class="form-actions">
+              <button class="btn btn--olive btn--full" type="submit" id="submit-btn">
+                <span>Send my order request</span><svg><use href="#i-arrow"/></svg>
+              </button>
+              <button class="text-btn" type="button" id="copy-order">Copy details instead</button>
+            </div>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+            <p class="form-fineprint">Nothing is charged here. Payment is by Cash App after we confirm your order, and your details stay between us.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--faq" id="faq">
+      <div class="container faq__inner">
+        <div class="faq__head">
+          <p class="eyebrow eyebrow--clay">06 / Good to know</p>
+          <h2>Frequently asked <em>questions</em></h2>
+          <p class="section-head__text">Still wondering about something? <a href="mailto:stina7324@gmail.com" data-config-href="contactEmail">Just ask</a> — I'm happy to help.</p>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>How long does an order take?<svg><use href="#i-chevron"/></svg></summary>
+            <p>Small pieces like towels and dishcloths usually take 1–2 weeks, while larger pieces and painted works can take 2–4 weeks depending on my queue. I'll give you a clear estimate when I confirm your request.</p>
+          </details>
+          <details>
+            <summary>Are the painted pieces original designs?<svg><use href="#i-chevron"/></svg></summary>
+            <p>They're paint-by-number kits that Christina has painted by hand from start to finish. Each one is completed by her, so every finished piece has its own little quirks and charm.</p>
+          </details>
+          <details>
+            <summary>Can I choose my own colors?<svg><use href="#i-chevron"/></svg></summary>
+            <p>Absolutely! Most crochet pieces can be made in whatever colors you love, not just the ones you see here. Tell me your palette in the form, or send me a photo of what you're imagining. I'll do my best to match it, and I can suggest shades if you're not sure.</p>
+          </details>
+          <details>
+            <summary>How do I pay?<svg><use href="#i-chevron"/></svg></summary>
+            <p>Everything is paid through <strong>Cash App</strong>. Send the order form with your piece, colors and any details, I'll reply with the final price and shipping, then you can pay <strong id="faq-cash-tag">$stinakiss10</strong> using the <strong>Pay with Cash App</strong> button right here on the site. Add your name to the payment note and send me a screenshot so I can match it to your order. No card details are ever collected on this website.</p>
+          </details>
+          <details>
+            <summary>Do you ship, or can I pick up?<svg><use href="#i-chevron"/></svg></summary>
+            <p>You can browse a rotating selection of finished pieces in person at <a href="#local">Gray Leopard in Buna</a>, and local pickup can be arranged too. I can ship just about anywhere — shipping costs depend on where you are and how big the parcel is, so I'll quote you before you pay.</p>
+          </details>
+          <details>
+            <summary>How do I look after crocheted pieces?<svg><use href="#i-chevron"/></svg></summary>
+            <p>Gentle machine wash in cool water (or hand wash), then lay flat to dry. Keep them out of direct sunlight to hold their color, and never pull loose threads — just trim them.</p>
+          </details>
+          <details>
+            <summary>Can you make something for a market, shop or event?<svg><use href="#i-chevron"/></svg></summary>
+            <p>I'd love to hear about it! Send me the details through the order form or email me directly and we can talk quantities, timing and pricing.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section class="section section--support" id="support">
+      <div class="container">
+        <div class="support-card">
+          <span class="support-card__icon"><svg><use href="#i-heart"/></svg></span>
+          <div class="support-card__copy">
+            <p class="eyebrow eyebrow--clay">Support the craft</p>
+            <h2>Love a little handmade magic?</h2>
+            <p>If you'd like to help keep the yarn, paint and little treasures coming, you can send a donation to <strong id="donate-cash-tag">$stinakiss10</strong> through Cash App. Every little bit means so much.</p>
+          </div>
+          <a class="btn btn--olive" id="donate-cash-app" href="https://cash.app/$stinakiss10" target="_blank" rel="noopener noreferrer">Donate with Cash App <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCAL -->
+    <section class="section section--local" id="local">
+      <div class="container">
+        <div class="local-card">
+          <div class="local-card__intro">
+            <span class="local-card__icon"><svg><use href="#i-pin"/></svg></span>
+            <p class="eyebrow eyebrow--clay">Find me nearby</p>
+            <h2>Get yours <em>locally</em></h2>
+            <p>Some of Christina's crochet pieces and hand-painted art are available in person at Gray Leopard in Buna. Pop in to see what's on the shelf — each little treasure is one of a kind, so the selection changes as they find new homes.</p>
+            <p class="local-card__address"><svg><use href="#i-pin"/></svg> Gray Leopard &middot; 819 TX-62, Buna, Texas 77612</p>
+            <div class="local-card__maps" aria-label="Directions to Gray Leopard">
+              <span class="local-card__maps-label">Directions:</span>
+              <a class="btn btn--olive btn--sm" href="https://maps.apple.com/?q=Gray%20Leopard%2C%20819%20TX-62%2C%20Buna%2C%20TX%2077612" target="_blank" rel="noopener noreferrer" aria-label="Open directions to Gray Leopard in Apple Maps">Apple Maps</a>
+              <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Gray+Leopard%2C+819+TX-62%2C+Buna%2C+TX+77612" target="_blank" rel="noopener noreferrer" aria-label="Open directions to Gray Leopard in Google Maps">Google Maps</a>
+              <a class="btn btn--ghost btn--sm" href="https://www.waze.com/ul?query=Gray%20Leopard%2C%20819%20TX-62%2C%20Buna%2C%20TX%2077612&amp;navigate=yes" target="_blank" rel="noopener noreferrer" aria-label="Open directions to Gray Leopard in Waze">Waze</a>
+            </div>
+            <div class="local-card__actions">
+              <a class="btn btn--ghost" href="#order">Order a custom piece</a>
+            </div>
+          </div>
+          <div class="local-card__shop">
+            <p class="local-card__label">Visit the shop</p>
+            <h3>Gray Leopard</h3>
+            <address>
+              819 TX-62<br>
+              Buna, Texas 77612
+            </address>
+            <p class="local-card__note">Looking for something special or a different color? Custom orders are always welcome through the form.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="contact-cta">
+      <div class="container">
+        <div class="contact-cta__card">
+          <svg class="contact-cta__mushroom" aria-hidden="true"><use href="#i-mushroom"/></svg>
+          <p class="eyebrow eyebrow--light">Say hello</p>
+          <h2>Have an idea? <em>Let's make it real.</em></h2>
+          <p>Questions, custom requests, or just want to say hi — my inbox is always open.</p>
+          <div class="contact-cta__actions">
+            <a class="btn btn--cream" href="#order">Start an order <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--outline-light" href="mailto:stina7324@gmail.com" data-config-href="contactEmail"><svg><use href="#i-mail"/></svg> Email me</a>
+          </div>
+          <div class="socials">
+            <a href="https://instagram.com/" data-config-href="instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg><use href="#i-instagram"/></svg> Instagram</a>
+            <a href="https://www.etsy.com/" data-config-href="etsyUrl" target="_blank" rel="noopener noreferrer" aria-label="Etsy"><svg><use href="#i-flower"/></svg> Etsy</a>
+            <a href="mailto:stina7324@gmail.com" data-config-href="contactEmail" aria-label="Email"><svg><use href="#i-mail"/></svg> Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#top">
+          <span class="brand__mark"><svg><use href="#i-mushroom"/></svg></span>
+          <span class="brand__name" data-config="siteName">Handmade by Christina</span>
+        </a>
+        <p>Cozy crochet, hand-painted pieces and little handmade treasures from a Christian-owned small business. Made slowly, with love and a lot of yarn.</p>
+      </div>
+      <div class="footer__links">
+        <h3>Explore</h3>
+        <a href="#collection">The collection</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About the maker</a>
+        <a href="#local">Get yours locally</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer__links">
+        <h3>Get in touch</h3>
+        <a href="mailto:stina7324@gmail.com" data-config-href="contactEmail">stina7324@gmail.com</a>
+        <a href="https://instagram.com/" data-config-href="instagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.etsy.com/" data-config-href="etsyUrl" target="_blank" rel="noopener noreferrer">Etsy shop</a>
+        <a href="#order">Place an order</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year">2026</span> <span data-config="siteName">Handmade by Christina</span>. Handmade with care.</p>
+      <a href="#top">Back to top <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- ORDER DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="order-drawer" aria-label="Your order list" aria-hidden="true" hidden>
+    <div class="drawer__head">
+      <h2>Your order list</h2>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="Close order list"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="drawer__body" id="drawer-items"></div>
+    <div class="drawer__foot">
+      <div class="drawer__total"><span>Estimated total</span><strong id="drawer-total">By email</strong></div>
+      <p class="drawer__note">Send this list with the order form and I'll confirm the total, then you can pay with Cash App.</p>
+      <a class="btn btn--olive btn--full" href="#order" id="drawer-checkout">Continue to order form <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </aside>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer" hidden>
+    <button class="lightbox__close icon-btn" id="lightbox-close" type="button" aria-label="Close image viewer"><svg><use href="#i-close"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <figure>
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next image">&#8250;</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

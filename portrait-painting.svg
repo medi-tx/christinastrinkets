@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Original painted portrait surrounded by flowers">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9d8bd"/><stop offset="1" stop-color="#d9bf9c"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect x="54" y="54" width="692" height="892" fill="#f4ead4"/>
+  <circle cx="400" cy="430" r="250" fill="#d8a94b" opacity=".28"/>
+  <g filter="url(#soft)">
+    <path d="M246 470 Q246 214 400 214 Q554 214 554 470 Q554 640 400 660 Q246 640 246 470 Z" fill="#4f5d3a"/>
+    <ellipse cx="400" cy="450" rx="128" ry="166" fill="#e8bb95"/>
+    <path d="M272 430 Q272 226 400 226 Q528 226 528 430 Q470 350 400 350 Q330 350 272 430 Z" fill="#3d4a2e"/>
+    <path d="M270 410 Q240 560 288 656 L330 640 Q292 520 314 420 Z" fill="#3d4a2e"/>
+    <path d="M530 410 Q560 560 512 656 L470 640 Q508 520 486 420 Z" fill="#3d4a2e"/>
+    <path d="M356 446 q16 -12 32 0 M412 446 q16 -12 32 0" fill="none" stroke="#6b4f3a" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="372" cy="438" r="7" fill="#3d4a2e"/><circle cx="428" cy="438" r="7" fill="#3d4a2e"/>
+    <path d="M380 528 q20 16 40 0" fill="none" stroke="#b5624a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M330 590 Q400 700 470 590 Q470 760 400 790 Q330 760 330 590 Z" fill="#8fa06a"/>
+  </g>
+  <g fill="#fff8e8" stroke="#d6c39c" stroke-width="3">
+    <g transform="translate(190 720)"><ellipse cy="-38" rx="16" ry="30"/><ellipse cx="36" cy="-12" rx="16" ry="30" transform="rotate(72 36 -12)"/><ellipse cx="22" cy="34" rx="16" ry="30" transform="rotate(144 22 34)"/><ellipse cx="-22" cy="34" rx="16" ry="30" transform="rotate(216 -22 34)"/><ellipse cx="-36" cy="-12" rx="16" ry="30" transform="rotate(288 -36 -12)"/><circle r="22" fill="#d8a94b"/></g>
+    <g transform="translate(614 770) scale(.85)"><ellipse cy="-38" rx="16" ry="30"/><ellipse cx="36" cy="-12" rx="16" ry="30" transform="rotate(72 36 -12)"/><ellipse cx="22" cy="34" rx="16" ry="30" transform="rotate(144 22 34)"/><ellipse cx="-22" cy="34" rx="16" ry="30" transform="rotate(216 -22 34)"/><ellipse cx="-36" cy="-12" rx="16" ry="30" transform="rotate(288 -36 -12)"/><circle r="22" fill="#b5624a"/></g>
+  </g>
+  <g fill="#8fa06a"><path d="M130 850 q56 -96 112 0 q-56 40 -112 0 Z"/><path d="M560 886 q56 -96 112 0 q-56 40 -112 0 Z"/></g>
+  <rect x="54" y="54" width="692" height="892" fill="none" stroke="#c9b58f" stroke-width="5"/>
+</svg>

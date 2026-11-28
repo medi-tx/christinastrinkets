@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Illustration of a basket of yarn and crochet hooks">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eee3ca"/><stop offset="1" stop-color="#dccdaa"/></linearGradient>
+    <pattern id="basket" width="36" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 15 h36 M18 0 v30" stroke="#a87e52" stroke-opacity=".5" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="180" cy="220" r="120" fill="#f8f1dd" opacity=".55"/>
+  <circle cx="284" cy="500" r="130" fill="#8fa06a" stroke="#667647" stroke-width="7"/>
+  <path d="M200 420 q84 60 168 0 M190 480 q94 60 188 0 M200 540 q84 60 168 0" fill="none" stroke="#f6efdd" stroke-opacity=".55" stroke-width="6"/>
+  <circle cx="498" cy="450" r="112" fill="#b5624a" stroke="#8e4635" stroke-width="7"/>
+  <path d="M424 380 q74 60 148 0 M416 440 q82 60 164 0 M424 500 q74 60 148 0" fill="none" stroke="#f6efdd" stroke-opacity=".5" stroke-width="6"/>
+  <circle cx="404" cy="632" r="98" fill="#d8a94b" stroke="#a8803a" stroke-width="7"/>
+  <path d="M340 580 q64 50 128 0 M334 634 q70 50 140 0" fill="none" stroke="#f6efdd" stroke-opacity=".55" stroke-width="6"/>
+  <path d="M172 700 h456 l-34 220 q-6 40 -46 40 H252 q-40 0 -46 -40 Z" fill="#c99a6b" stroke="#936a43" stroke-width="8"/>
+  <path d="M172 700 h456 l-8 52 H180 Z" fill="url(#basket)" opacity=".6"/>
+  <path d="M172 700 h456" stroke="#8e623c" stroke-width="18" stroke-linecap="round"/>
+  <path d="M236 770 q164 60 328 0 M228 830 q172 60 344 0" fill="none" stroke="#a87e52" stroke-width="6" opacity=".7"/>
+  <g transform="translate(640 300) rotate(24)">
+    <path d="M0 0 v180" stroke="#b98f63" stroke-width="16" stroke-linecap="round"/>
+    <path d="M0 0 q-14 -26 0 -44 q14 18 0 44 Z" fill="#f0e6cf" stroke="#9c8a6a" stroke-width="4"/>
+  </g>
+  <g transform="translate(120 380) rotate(-26)">
+    <path d="M0 0 v180" stroke="#8a6a49" stroke-width="16" stroke-linecap="round"/>
+    <path d="M0 0 q-14 -26 0 -44 q14 18 0 44 Z" fill="#f0e6cf" stroke="#9c8a6a" stroke-width="4"/>
+  </g>
+</svg>

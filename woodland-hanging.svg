@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Illustration of a woven woodland wall hanging">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#efe4cd"/><stop offset="1" stop-color="#dfd0b0"/>
+    </linearGradient>
+    <pattern id="weave" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 14 h28 M14 0 v28" stroke="#b79c74" stroke-opacity=".28" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="410" r="250" fill="#f8f1dd" opacity=".55"/>
+  <path d="M400 84 v116" stroke="#6b4f3a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M400 200 L180 158 M400 200 L620 158" stroke="#8a6a49" stroke-width="7" stroke-linecap="round"/>
+  <rect x="164" y="152" width="472" height="24" rx="12" fill="#8a6a49"/>
+  <path d="M206 176 h388 v470 q0 22 -22 22 H228 q-22 0 -22 -22 Z" fill="#f6ecd6" stroke="#b79c74" stroke-width="6"/>
+  <path d="M218 188 h364 v446 q0 14 -14 14 H232 q-14 0 -14 -14 Z" fill="url(#weave)"/>
+  <circle cx="530" cy="300" r="52" fill="#d8a94b" opacity=".9"/>
+  <path d="M224 500 L330 360 L410 462 L492 344 L578 500 Z" fill="#6d7c4a" opacity=".85"/>
+  <path d="M224 560 L318 452 L392 534 L470 430 L578 560 Z" fill="#4f5d3a"/>
+  <path d="M224 620 H578 V644 H224 Z" fill="#b5624a" opacity=".75"/>
+  <g stroke="#c9b58f" stroke-width="5" stroke-linecap="round">
+    <path d="M236 668 v96 M260 668 v112 M284 668 v90 M308 668 v118 M332 668 v96 M356 668 v108 M380 668 v92 M404 668 v120 M428 668 v96 M452 668 v110 M476 668 v88 M500 668 v116 M524 668 v94 M548 668 v108 M572 668 v90"/>
+  </g>
+  <g fill="#8fa06a" opacity=".75">
+    <path d="M120 780 q40 -80 80 0 q-40 34 -80 0 Z"/>
+    <path d="M600 820 q40 -80 80 0 q-40 34 -80 0 Z"/>
+  </g>
+</svg>

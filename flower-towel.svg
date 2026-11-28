@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Illustration of a floral crocheted hand towel">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3ead6"/><stop offset="1" stop-color="#e4d6b8"/></linearGradient>
+    <pattern id="stitch" width="46" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 5 Q11 27 23 5 Q35 27 46 5" fill="none" stroke="#c7b794" stroke-width="3.5" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="640" cy="180" r="100" fill="#8fa06a" opacity=".18"/>
+  <path d="M180 170 h440 v630 q0 60 -60 60 H240 q-60 0 -60 -60 Z" fill="#fdf8ec" stroke="#c9b994" stroke-width="7"/>
+  <path d="M202 192 h396 v608 q0 38 -38 38 H240 q-38 0 -38 -38 Z" fill="url(#stitch)" opacity=".8"/>
+  <g transform="translate(400 500)">
+    <g fill="#f7efd9" stroke="#d6c39c" stroke-width="4">
+      <ellipse cy="-86" rx="28" ry="52"/><ellipse cx="82" cy="-26" rx="28" ry="52" transform="rotate(72 82 -26)"/>
+      <ellipse cx="50" cy="70" rx="28" ry="52" transform="rotate(144 50 70)"/><ellipse cx="-50" cy="70" rx="28" ry="52" transform="rotate(216 -50 70)"/>
+      <ellipse cx="-82" cy="-26" rx="28" ry="52" transform="rotate(288 -82 -26)"/>
+    </g>
+    <circle r="46" fill="#d8a94b" stroke="#a8803a" stroke-width="5"/>
+    <circle r="16" fill="#b5624a"/>
+    <path d="M0 132 v96" stroke="#6d7c4a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M0 190 q70 -60 100 -10 q-50 40 -100 10 Z" fill="#8fa06a"/>
+    <path d="M0 220 q-70 -60 -100 -10 q50 40 100 10 Z" fill="#6d7c4a"/>
+  </g>
+  <g fill="#b5624a" opacity=".75"><circle cx="140" cy="300" r="10"/><circle cx="666" cy="700" r="12"/></g>
+</svg>

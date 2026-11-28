@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Original painting of an abstract woodland forest">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e8d9b4"/><stop offset="1" stop-color="#cdd1a2"/>
+    </linearGradient>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffdf5" stop-opacity=".35"/><stop offset="1" stop-color="#8b6f4d" stop-opacity=".12"/>
+    </linearGradient>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="#f0e6cf"/>
+  <rect x="46" y="46" width="708" height="908" fill="url(#sky)"/>
+  <g filter="url(#rough)">
+    <circle cx="540" cy="260" r="112" fill="#d8a94b" opacity=".85"/>
+    <path d="M46 640 Q210 520 360 606 Q520 700 754 560 V954 H46 Z" fill="#8fa06a"/>
+    <path d="M46 730 Q230 640 420 716 Q600 786 754 690 V954 H46 Z" fill="#5d6d43"/>
+    <path d="M46 846 Q260 780 470 838 Q640 884 754 830 V954 H46 Z" fill="#3d4a2e"/>
+    <g fill="#2f3a25">
+      <path d="M150 690 l58 -230 58 230 Z"/><path d="M130 760 l78 -260 78 260 Z" opacity=".85"/>
+      <path d="M296 720 l48 -190 48 190 Z"/><path d="M590 700 l64 -250 64 250 Z"/>
+      <path d="M566 764 l88 -266 88 266 Z" opacity=".8"/>
+    </g>
+    <path d="M300 300 q28 -24 56 0 q28 -24 56 0" fill="none" stroke="#6b4f3a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M440 380 q22 -18 44 0 q22 -18 44 0" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <g fill="#b5624a" opacity=".8">
+    <circle cx="190" cy="884" r="12"/><circle cx="226" cy="904" r="9"/><circle cx="622" cy="892" r="11"/><circle cx="656" cy="872" r="8"/>
+  </g>
+  <rect x="46" y="46" width="708" height="908" fill="url(#canvas)"/>
+  <rect x="46" y="46" width="708" height="908" fill="none" stroke="#c9b58f" stroke-width="4"/>
+</svg>

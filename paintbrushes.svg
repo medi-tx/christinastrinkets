@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Illustration of paintbrushes and paints in a studio">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e3e6cf"/><stop offset="1" stop-color="#cdd3ac"/></linearGradient></defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="620" cy="210" r="130" fill="#f7f1de" opacity=".6"/>
+  <g stroke-linecap="round">
+    <path d="M250 700 L196 210" stroke="#b98f63" stroke-width="22"/>
+    <path d="M196 210 q-18 -70 18 -96 q36 26 18 96 Z" fill="#8fa06a" stroke="#667647" stroke-width="5"/>
+    <path d="M330 700 L340 170" stroke="#b98f63" stroke-width="22"/>
+    <path d="M340 170 q-20 -80 14 -108 q34 28 14 108 Z" fill="#b5624a" stroke="#8e4635" stroke-width="5"/>
+    <path d="M410 700 L486 220" stroke="#b98f63" stroke-width="22"/>
+    <path d="M486 220 q-12 -76 26 -98 q24 42 -6 98 Z" fill="#d8a94b" stroke="#a8803a" stroke-width="5"/>
+  </g>
+  <path d="M150 660 h280 l-22 260 q-4 40 -44 40 H216 q-40 0 -44 -40 Z" fill="#f2e8d2" stroke="#b79c74" stroke-width="7"/>
+  <path d="M150 660 h280" stroke="#8a6a49" stroke-width="16" stroke-linecap="round"/>
+  <g transform="translate(590 720)">
+    <rect x="-110" y="-60" width="220" height="240" rx="20" fill="#f6efdd" stroke="#b79c74" stroke-width="7"/>
+    <circle cx="-48" cy="-4" r="32" fill="#b5624a"/><circle cx="34" cy="-4" r="32" fill="#8fa06a"/><circle cx="-48" cy="78" r="32" fill="#d8a94b"/><circle cx="34" cy="78" r="32" fill="#4f5d3a"/>
+  </g>
+  <g fill="#fbf5e6" opacity=".85">
+    <path d="M90 380 q30 -50 60 0 q-30 26 -60 0 Z"/><path d="M640 480 q30 -50 60 0 q-30 26 -60 0 Z"/>
+  </g>
+</svg>

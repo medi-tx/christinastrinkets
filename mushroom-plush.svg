@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Illustration of a crocheted amigurumi mushroom plush">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#fbf5e6"/><stop offset="1" stop-color="#e6d9bd"/></radialGradient>
+    <pattern id="dots" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="3" fill="#8fa06a" opacity=".3"/></pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#dots)"/>
+  <ellipse cx="400" cy="840" rx="230" ry="40" fill="#8a6a49" opacity=".15"/>
+  <path d="M306 520 q-10 250 20 290 q74 40 148 0 q30 -40 20 -290 Z" fill="#f3e6cd" stroke="#b79c74" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M160 540 Q172 274 400 274 Q628 274 640 540 Q520 590 400 590 Q280 590 160 540 Z" fill="#b5624a" stroke="#8e4635" stroke-width="8" stroke-linejoin="round"/>
+  <ellipse cx="278" cy="424" rx="48" ry="36" fill="#fff5e2" transform="rotate(-18 278 424)"/>
+  <ellipse cx="486" cy="380" rx="40" ry="30" fill="#fff5e2" transform="rotate(16 486 380)"/>
+  <ellipse cx="552" cy="490" rx="34" ry="26" fill="#fff5e2" transform="rotate(28 552 490)"/>
+  <ellipse cx="356" cy="672" rx="14" ry="18" fill="#4b3a2c"/>
+  <ellipse cx="444" cy="672" rx="14" ry="18" fill="#4b3a2c"/>
+  <circle cx="350" cy="665" r="5" fill="#fff"/><circle cx="438" cy="665" r="5" fill="#fff"/>
+  <path d="M368 724 q32 30 64 0" fill="none" stroke="#4b3a2c" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="312" cy="716" rx="22" ry="12" fill="#d98d78" opacity=".6"/>
+  <ellipse cx="488" cy="716" rx="22" ry="12" fill="#d98d78" opacity=".6"/>
+  <path d="M160 540 q-70 40 -52 110" fill="none" stroke="#f3e6cd" stroke-width="34" stroke-linecap="round"/>
+  <path d="M640 540 q70 40 52 110" fill="none" stroke="#f3e6cd" stroke-width="34" stroke-linecap="round"/>
+  <g transform="translate(646 810)">
+    <circle r="66" fill="#8fa06a" stroke="#667647" stroke-width="6"/>
+    <path d="M-40 -30 q40 30 80 0 M-40 0 q40 30 80 0 M-40 30 q40 30 80 0" fill="none" stroke="#f6efdd" stroke-opacity=".6" stroke-width="5"/>
+    <path d="M66 -10 l40 -22" stroke="#b98f63" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

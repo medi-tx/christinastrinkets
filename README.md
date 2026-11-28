@@ -1,1 +1,166 @@
-# christinastrinkets
+# Handmade portfolio & order site
+
+A cozy, single-page website for a handmade crochet + art business. It has a portfolio with filters and a lightbox, a "collection" where visitors can build an order list, an order-request form, and Cash App as the only payment method. No build step, no framework, no database, and no card details ever touch the site.
+
+## Preview it
+
+Just open `index.html` in a browser. For a local web server (recommended):
+
+```bash
+cd crochet-site
+npx serve .
+# or: python -m http.server 8000
+```
+
+Then visit the URL it prints.
+
+## The 6 things to change before sharing
+
+### 1. Name, email and social links
+
+Open **`app.js`** and edit the `CONFIG` block at the very top:
+
+```js
+const CONFIG = {
+  siteName: "Handmade by Christina",
+  makerName: "Christina",
+  contactEmail: "stina7324@gmail.com",
+  instagramUrl: "https://instagram.com/",
+  etsyUrl: "https://www.etsy.com/",
+  orderEndpoint: "",
+  cashAppCashtag: "stinakiss10",
+};
+```
+
+These values are applied automatically everywhere they appear. You don't need to hunt through the HTML.
+
+### 2. Where order requests go
+
+By default (`orderEndpoint: ""`), submitting the form opens the visitor's email app with a neatly formatted request addressed to `contactEmail`. There's also a **"Copy details instead"** button so people can paste into Instagram/WhatsApp/email.
+
+For requests to arrive automatically instead:
+
+1. Create a free form endpoint, e.g. [Formspree](https://formspree.io/) (or FormSubmit / Netlify Forms).
+2. Paste the endpoint URL into `orderEndpoint` in `app.js`:
+
+```js
+orderEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
+```
+
+The site POSTs JSON to it, so Formspree works out of the box. If the request fails, the form shows a friendly fallback message with the direct email address.
+
+### 3. Products
+
+Products live in `index.html` as plain cards in `#product-grid`. Each card carries its data in attributes:
+
+```html
+<article class="product-card"
+         data-id="mushroom-towel"
+         data-name="Trash Bag Holder"
+         data-price="20"
+         data-image="assets/photo-0711.jpg">
+```
+
+Change the text, image path, price and alt text. `data-price` is a number in dollars; setting it to `0` shows "Price on request" instead. The `data-id` stays as a unique key. Add or remove whole `<article>` blocks freely — the order list and form update automatically. The "Add" button needs `data-add` matching the card's `data-id`.
+
+### 4. Payments (Cash App only)
+
+Cash App is the only payment method on this site. No card details are collected, there is no checkout provider to configure, and there are no keys, servers, or payment code to maintain.
+
+`cashAppCashtag` in `app.js` (the tag without the `$`) drives everything:
+
+```js
+cashAppCashtag: "stinakiss10",
+```
+
+That value fills in the **Pay with Cash App** button in the order section (it opens `cash.app/$stinakiss10`), the payment details panel, and the FAQ answer. If the tag is blank, the button and panel are hidden.
+
+The flow is quote-first:
+
+1. The visitor adds pieces to the order list and sends the order form (or emails Christina directly).
+2. Christina replies with the final price, shipping and timing.
+3. The visitor taps **Pay with Cash App**, sends the money to the $cashtag, adds their name to the payment note, and sends a screenshot so the payment can be matched to the order.
+4. Christina stitches or paints the piece and ships it.
+
+Cash App does not collect shipping details, calculate tax, or send receipts for this flow, so keep the order form as the source of truth for addresses and notes. A Cash App **Business** account is recommended for record-keeping.
+
+### 5. Portfolio images
+
+Gallery tiles are in `#gallery` in `index.html`:
+
+```html
+<button class="gallery-tile" data-category="painting"
+        data-full="assets/painting-1.jpg"
+        data-caption="Painted piece 1 — paint-by-number, painted by Christina">
+  <img src="assets/painting-1.jpg" alt="Completed paint-by-number piece painted by Christina">
+  <span class="gallery-tile__label">Painted piece 1</span>
+</button>
+```
+
+- `data-category` should be `crochet`, `painting`, or `gifts` to match the filter buttons.
+- `data-full` is the image shown in the lightbox.
+- Add `gallery-tile--tall` or `gallery-tile--wide` for a varied layout.
+
+### 6. Photos
+
+The five real photos are already in `assets/` as `photo-0711.jpg`, `photo-0712.jpg`, `photo-0713.jpg`, `photo-0715.jpg` and `photo-0716.jpg`. They're used in the hero collage, five product cards, and five gallery tiles, with these names and prices:
+
+| Photo | Item | Price |
+| --- | --- | --- |
+| `0711` | Trash Bag Holder | $20 |
+| `0712` | Crochet Hanging Towels | $30 |
+| `0713` | Crochet Hanging Dish Towel | $15 |
+| `0715` | Custom Color Hanging Dish Towel | $15 |
+| `0716` | Custom Design Hanging Dish Towels | $15 |
+
+To rename or reprice anything, edit the `data-name`, `data-price`, `<h3>`, `<p>`, card foot price and `alt` text in `index.html`.
+
+Seven paint-by-number pieces Christina painted are in `assets/` as `painting-1.jpg` through `painting-7.jpg`. They're used in the seven painting gallery tiles, the painting product card (`painting-1.jpg`) and the About section (`painting-2.jpg` and `painting-3.jpg`). The originals were resized to 1400px and compressed to roughly 220–385 KB each so the page stays fast. To replace one, keep the same filename or update the `src` / `data-image` / `data-full` paths. Landscape or portrait both work; images are cropped with `object-fit: cover`. Good photo tips:
+
+- Use natural light and a plain background.
+- Keep file sizes reasonable (around 150–300 KB each) so the site loads fast.
+- Use the same image in the card and the lightbox for consistency.
+
+Two Christmas dish towel photos are in `assets/` as `christmas-towel-1.jpg` and `christmas-towel-2.jpg`. They're in the portfolio gallery and tagged for both **Crochet** and **Gifts & decor**; edit the `data-category` values on those tiles to change that. The portfolio filter supports space-separated categories.
+
+## Colors and fonts
+
+All colors are CSS variables at the top of **`styles.css`** under `:root`. Change `--olive-700`, `--clay`, `--coral`, `--mustard`, etc. to retheme the whole site. The warm brown accents (`--clay`, `--clay-dark`, `--coral`, `--bark`) are currently `#F89A8E` and are used on decorative icons, eyebrow text, links, product chips, and the dark contact panel. Fonts are loaded from Google Fonts (Fraunces + DM Sans), with system fallbacks if they can't load.
+
+## What's on the page
+
+- **Hero** with a little handmade collage
+- **Collection** — 6 pieces with "add to order" buttons
+- **Portfolio** — filterable gallery with a lightbox (arrow keys and Escape work)
+- **About** — maker bio and signature
+- **How it works** — three-step explainer
+- **Order** — order list summary + request form with validation + optional donation field + Cash App payment button and details
+- **FAQ** — expandable questions
+- **Support the craft** — Cash App donation button for anyone who wants to help, even without ordering
+- **Get yours locally** — where to find Christina's work in person at Gray Leopard in Buna, with a directions link
+- **Contact** — email + social links
+- **Order drawer** — slide-out basket with quantities and estimated total
+
+The five crochet items have prices shown on their cards and a "Request this" link that jumps to the order form. The paint-by-number card says "Price on request". Every order — listed, custom or combined — goes through the form first; Christina confirms the total, then the customer pays with Cash App. The form also has an optional donation field for anyone who wants to add a little extra toward supplies, and the Support the craft section lets non-customers donate directly through the same Cash App $cashtag.
+
+The **Get yours locally** section lists the in-person shop: Gray Leopard, 819 TX-62, Buna, Texas 77612. The address appears in the intro and in the shop panel, with one-tap directions for **Apple Maps**, **Google Maps**, and **Waze**. If the shop or address changes, update both address spots and all three map links in that section of `index.html`.
+
+## Deploying
+
+It's static files, so any host works:
+
+- **GitHub Pages:** push the folder to a repo, then Settings → Pages → Deploy from a branch. Since this repo already has a CNAME at the root, put these files in their own folder (e.g. `/crochet-site`) or replace the root site if that's intended.
+- **Netlify / Vercel / Cloudflare Pages:** drag-and-drop the `crochet-site` folder, or connect the repo with publish directory set to `crochet-site`.
+
+If you use Netlify Forms, add `netlify` as an attribute on the `<form>` and set the endpoint accordingly — or just keep the email approach, which needs no configuration at all.
+
+## Files
+
+```
+crochet-site/
+├── index.html          All page content
+├── styles.css          Design, layout, responsive rules
+├── app.js              Config + all interactivity
+├── README.md           This file
+└── assets/             Real photos + a few illustrations + favicon
+```
