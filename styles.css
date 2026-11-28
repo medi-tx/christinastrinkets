@@ -60,6 +60,7 @@ body::before {
 [hidden] { display: none !important; }
 
 img { max-width: 100%; display: block; }
+picture { display: block; width: 100%; height: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }

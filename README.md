@@ -103,17 +103,17 @@ Gallery tiles are in `#gallery` in **`portfolio.html`**, which is its own page n
 
 ### 6. Photos
 
-The five real photos are already in `assets/` as `photo-0711.jpg`, `photo-0712.jpg`, `photo-0713.jpg`, `photo-0715.jpg` and `photo-0716.jpg`. They're used in the hero collage, five product cards, and five gallery tiles, with these names and prices:
+The five crochet order cards use these photos, names and prices (Christmas first):
 
 | Photo | Item | Price |
 | --- | --- | --- |
+| `christmas-towel-1.jpg` | Christmas Crochet Dish Towel | $15 |
+| `0715` | Simple Crochet Dish Towel | $15 |
+| `0716` | Design Crochet Dish Towel | $15 |
 | `0711` | Trash Bag Holder | $20 |
-| `0712` | Crochet Hanging Towels | $30 |
-| `0713` | Crochet Hanging Dish Towel | $15 |
-| `0715` | Custom Color Hanging Dish Towel | $15 |
-| `0716` | Custom Design Hanging Dish Towels | $15 |
+| `0712` | Crochet Hanging Towel | $30 |
 
-To rename or reprice anything, edit the `data-name`, `data-price`, `<h3>`, `<p>`, card foot price and `alt` text in `index.html`.
+`photo-0713.jpg` is still used in the hero collage and portfolio gallery. To rename or reprice anything, edit the `data-name`, `data-price`, `<h3>`, `<p>`, card foot price and `alt` text in `index.html`.
 
 Seven paint-by-number pieces Christina painted are in `assets/` as `painting-1.jpg` through `painting-7.jpg`. They're used in the seven painting gallery tiles, the painting product card (`painting-1.jpg`) and the About section (`painting-2.jpg` and `painting-3.jpg`). The originals were resized to 1400px and compressed to roughly 220–385 KB each so the page stays fast. To replace one, keep the same filename or update the `src` / `data-image` / `data-full` paths. Landscape or portrait both work; images are cropped with `object-fit: cover`. Good photo tips:
 
@@ -121,7 +121,13 @@ Seven paint-by-number pieces Christina painted are in `assets/` as `painting-1.j
 - Keep file sizes reasonable (around 150–300 KB each) so the site loads fast.
 - Use the same image in the card and the lightbox for consistency.
 
-Two Christmas dish towel photos are in `assets/` as `christmas-towel-1.jpg` and `christmas-towel-2.jpg`. They're in the portfolio gallery and tagged for both **Crochet** and **Gifts & decor**; edit the `data-category` values on those tiles to change that. The portfolio filter supports space-separated categories.
+Two Christmas dish towel photos are in `assets/` as `christmas-towel-1.jpg` and `christmas-towel-2.jpg`. `christmas-towel-1.jpg` is the first orderable card and both are the first two portfolio tiles, tagged for **Crochet** and **Gifts & decor**; edit the `data-category` values on those tiles to change that. The portfolio filter supports space-separated categories.
+
+## Responsive WebP images
+
+Every photo JPG now has matching WebP versions at roughly **400px, 800px and full width**. The HTML wraps photos in `<picture>`: WebP-capable browsers download the smallest suitable file via `srcset`/`sizes`, while older browsers fall back to the original JPG. The homepage hero image is preloaded, and the lightbox uses the largest WebP variant when supported.
+
+This is still a static site — there is no build step and no runtime image processing. If you replace a photo, keep the JPG filename and create `name-400.webp`, `name-800.webp`, and `name-<original width>.webp` alongside it, then update any `srcset` or `data-full-webp` values if the filename changes.
 
 ## Order details, policies and testimonials
 

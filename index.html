@@ -14,7 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,50,1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3507ea7d">
+  <link rel="preload" as="image" href="assets/photo-0711-800.webp" imagesrcset="assets/photo-0711-400.webp 400w, assets/photo-0711-800.webp 800w, assets/photo-0711-1086.webp 1086w" imagesizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=fc800d6f">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -97,13 +98,22 @@
         <div class="hero__art" aria-label="A collage of handmade crochet and painted pieces">
           <div class="hero__shape"></div>
           <div class="hero__photo hero__photo--main">
-            <img src="assets/photo-0711.jpg" alt="Handmade crochet trash bag holder by Christina">
+            <picture>
+              <source type="image/webp" srcset="assets/photo-0711-400.webp 400w, assets/photo-0711-800.webp 800w, assets/photo-0711-1086.webp 1086w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+              <img src="assets/photo-0711.jpg" alt="Handmade crochet trash bag holder by Christina" fetchpriority="high">
+            </picture>
           </div>
           <div class="hero__photo hero__photo--small hero__photo--small-a">
-            <img src="assets/photo-0715.jpg" alt="Custom color crochet hanging dish towel by Christina">
+            <picture>
+              <source type="image/webp" srcset="assets/photo-0715-400.webp 400w, assets/photo-0715-800.webp 800w, assets/photo-0715-960.webp 960w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+              <img src="assets/photo-0715.jpg" alt="Custom color crochet hanging dish towel by Christina">
+            </picture>
           </div>
           <div class="hero__photo hero__photo--small hero__photo--small-b">
-            <img src="assets/photo-0716.jpg" alt="Custom design crochet hanging dish towels by Christina">
+            <picture>
+              <source type="image/webp" srcset="assets/photo-0716-400.webp 400w, assets/photo-0716-800.webp 800w, assets/photo-0716-960.webp 960w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+              <img src="assets/photo-0716.jpg" alt="Custom design crochet hanging dish towels by Christina">
+            </picture>
           </div>
           <div class="hero__badge"><svg><use href="#i-mushroom"/></svg><span>hand<br>made</span></div>
           <svg class="hero__squiggle" viewBox="0 0 220 40" aria-hidden="true"><path d="M3 28c40-22 74-22 108-4s70 16 106-8" fill="none" stroke="#b5624a" stroke-width="5" stroke-linecap="round"/></svg>
@@ -136,11 +146,65 @@
         </div>
 
         <div class="product-grid" id="product-grid">
-          <article class="product-card" data-id="mushroom-towel" data-name="Trash Bag Holder" data-price="20" data-image="assets/photo-0711.jpg">
+          <article class="product-card" data-id="christmas-dish-towel" data-name="Christmas Crochet Dish Towel" data-price="15" data-image="assets/christmas-towel-1.jpg">
             <div class="product-card__media">
-              <img src="assets/photo-0711.jpg" alt="Handmade crochet trash bag holder by Christina" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="assets/christmas-towel-1-400.webp 400w, assets/christmas-towel-1-800.webp 800w, assets/christmas-towel-1-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+                <img src="assets/christmas-towel-1.jpg" alt="Handmade crochet Christmas dish towel by Christina" loading="lazy">
+              </picture>
+              <span class="chip chip--coral">Holiday pick</span>
+              <button class="add-btn" type="button" data-add="christmas-dish-towel" aria-label="Add Christmas Crochet Dish Towel to your order"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="product-card__body">
+              <h3>Christmas Crochet Dish Towel</h3>
+              <p>A festive hand-crocheted towel for holiday kitchens, gift baskets and little stockings.</p>
+              <div class="product-card__foot"><span><strong>$15</strong></span><span class="dotted-line"></span><span class="product-card__tag">Made for gifting</span></div>
+              <a class="pay-btn" href="#order">Request this</a>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="simple-dish-towel" data-name="Simple Crochet Dish Towel" data-price="15" data-image="assets/photo-0715.jpg">
+            <div class="product-card__media">
+              <picture>
+                <source type="image/webp" srcset="assets/photo-0715-400.webp 400w, assets/photo-0715-800.webp 800w, assets/photo-0715-960.webp 960w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+                <img src="assets/photo-0715.jpg" alt="Simple crochet dish towel in a custom color by Christina" loading="lazy">
+              </picture>
+              <span class="chip">Crochet</span>
+              <button class="add-btn" type="button" data-add="simple-dish-towel" aria-label="Add Simple Crochet Dish Towel to your order"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="product-card__body">
+              <h3>Simple Crochet Dish Towel</h3>
+              <p>A soft, everyday dish towel crocheted by hand. Pick the color that makes you smile.</p>
+              <div class="product-card__foot"><span><strong>$15</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom colors</span></div>
+              <a class="pay-btn" href="#order">Request this</a>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="design-dish-towel" data-name="Design Crochet Dish Towel" data-price="15" data-image="assets/photo-0716.jpg">
+            <div class="product-card__media">
+              <picture>
+                <source type="image/webp" srcset="assets/photo-0716-400.webp 400w, assets/photo-0716-800.webp 800w, assets/photo-0716-960.webp 960w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+                <img src="assets/photo-0716.jpg" alt="Custom design crochet dish towel by Christina" loading="lazy">
+              </picture>
+              <span class="chip">Custom design</span>
+              <button class="add-btn" type="button" data-add="design-dish-towel" aria-label="Add Design Crochet Dish Towel to your order"><svg><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="product-card__body">
+              <h3>Design Crochet Dish Towel</h3>
+              <p>Your own little design, crocheted into a practical towel with care and cozy color.</p>
+              <div class="product-card__foot"><span><strong>$15</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom design</span></div>
+              <a class="pay-btn" href="#order">Request this</a>
+            </div>
+          </article>
+
+          <article class="product-card" data-id="trash-bag-holder" data-name="Trash Bag Holder" data-price="20" data-image="assets/photo-0711.jpg">
+            <div class="product-card__media">
+              <picture>
+                <source type="image/webp" srcset="assets/photo-0711-400.webp 400w, assets/photo-0711-800.webp 800w, assets/photo-0711-1086.webp 1086w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+                <img src="assets/photo-0711.jpg" alt="Handmade crochet trash bag holder by Christina" loading="lazy">
+              </picture>
               <span class="chip chip--coral">Home decor</span>
-              <button class="add-btn" type="button" data-add="mushroom-towel" aria-label="Add Trash Bag Holder to your order"><svg><use href="#i-plus"/></svg></button>
+              <button class="add-btn" type="button" data-add="trash-bag-holder" aria-label="Add Trash Bag Holder to your order"><svg><use href="#i-plus"/></svg></button>
             </div>
             <div class="product-card__body">
               <h3>Trash Bag Holder</h3>
@@ -150,65 +214,29 @@
             </div>
           </article>
 
-          <article class="product-card" data-id="daisy-cloths" data-name="Crochet Hanging Towels" data-price="30" data-image="assets/photo-0712.jpg">
+          <article class="product-card" data-id="hanging-towel" data-name="Crochet Hanging Towel" data-price="30" data-image="assets/photo-0712.jpg">
             <div class="product-card__media">
-              <img src="assets/photo-0712.jpg" alt="Handmade crochet hanging towels by Christina" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="assets/photo-0712-400.webp 400w, assets/photo-0712-800.webp 800w, assets/photo-0712-1199.webp 1199w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+                <img src="assets/photo-0712.jpg" alt="Handmade crochet hanging towel by Christina" loading="lazy">
+              </picture>
               <span class="chip">Crochet</span>
-              <button class="add-btn" type="button" data-add="daisy-cloths" aria-label="Add Crochet Hanging Towels to your order"><svg><use href="#i-plus"/></svg></button>
+              <button class="add-btn" type="button" data-add="hanging-towel" aria-label="Add Crochet Hanging Towel to your order"><svg><use href="#i-plus"/></svg></button>
             </div>
             <div class="product-card__body">
-              <h3>Crochet Hanging Towels</h3>
-              <p>Soft hanging towels, crocheted by hand for the kitchen or bathroom.</p>
+              <h3>Crochet Hanging Towel</h3>
+              <p>A soft hanging towel for the kitchen or bathroom, crocheted by hand with a loop to keep it close.</p>
               <div class="product-card__foot"><span><strong>$30</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom colors</span></div>
-              <a class="pay-btn" href="#order">Request this</a>
-            </div>
-          </article>
-
-          <article class="product-card" data-id="flower-towel" data-name="Crochet Hanging Dish Towel" data-price="15" data-image="assets/photo-0713.jpg">
-            <div class="product-card__media">
-              <img src="assets/photo-0713.jpg" alt="Handmade crochet hanging dish towel by Christina" loading="lazy">
-              <span class="chip">Crochet</span>
-              <button class="add-btn" type="button" data-add="flower-towel" aria-label="Add Crochet Hanging Dish Towel to your order"><svg><use href="#i-plus"/></svg></button>
-            </div>
-            <div class="product-card__body">
-              <h3>Crochet Hanging Dish Towel</h3>
-              <p>A handy dish towel with a loop to hang right where you need it.</p>
-              <div class="product-card__foot"><span><strong>$15</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom colors</span></div>
-              <a class="pay-btn" href="#order">Request this</a>
-            </div>
-          </article>
-
-          <article class="product-card" data-id="wall-hanging" data-name="Custom Color Hanging Dish Towel" data-price="15" data-image="assets/photo-0715.jpg">
-            <div class="product-card__media">
-              <img src="assets/photo-0715.jpg" alt="Custom color crochet hanging dish towel by Christina" loading="lazy">
-              <span class="chip">Crochet</span>
-              <button class="add-btn" type="button" data-add="wall-hanging" aria-label="Add Custom Color Hanging Dish Towel to your order"><svg><use href="#i-plus"/></svg></button>
-            </div>
-            <div class="product-card__body">
-              <h3>Custom Color Hanging Dish Towel</h3>
-              <p>Pick your favorite color and I'll crochet it just for you.</p>
-              <div class="product-card__foot"><span><strong>$15</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom colors</span></div>
-              <a class="pay-btn" href="#order">Request this</a>
-            </div>
-          </article>
-
-          <article class="product-card" data-id="mushroom-plush" data-name="Custom Design Hanging Dish Towels" data-price="15" data-image="assets/photo-0716.jpg">
-            <div class="product-card__media">
-              <img src="assets/photo-0716.jpg" alt="Custom design crochet hanging dish towels by Christina" loading="lazy">
-              <span class="chip">Crochet</span>
-              <button class="add-btn" type="button" data-add="mushroom-plush" aria-label="Add Custom Design Hanging Dish Towels to your order"><svg><use href="#i-plus"/></svg></button>
-            </div>
-            <div class="product-card__body">
-              <h3>Custom Design Hanging Dish Towels</h3>
-              <p>Your own design, crocheted into a practical little towel.</p>
-              <div class="product-card__foot"><span><strong>$15</strong></span><span class="dotted-line"></span><span class="product-card__tag">Custom design</span></div>
               <a class="pay-btn" href="#order">Request this</a>
             </div>
           </article>
 
           <article class="product-card product-card--art" data-id="forest-painting" data-name="Paint-by-Number Artwork" data-price="0" data-image="assets/painting-1.jpg">
             <div class="product-card__media">
-              <img src="assets/painting-1.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="assets/painting-1-400.webp 400w, assets/painting-1-800.webp 800w, assets/painting-1-1050.webp 1050w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+                <img src="assets/painting-1.jpg" alt="Completed paint-by-number piece painted by Christina" loading="lazy">
+              </picture>
               <span class="chip chip--coral">Painted art</span>
               <button class="add-btn" type="button" data-add="forest-painting" aria-label="Add Paint-by-Number Artwork to your order"><svg><use href="#i-plus"/></svg></button>
             </div>
@@ -223,7 +251,10 @@
 
         <div class="collection-note">
           <svg><use href="#i-mushroom"/></svg>
-          <p>Don't see exactly what you're after? <a href="#order">Tell me what you have in mind</a> — custom pieces are my favorite thing to make.</p>
+          <div>
+            <p>Don't see exactly what you're after? <a href="#order">Tell me what you have in mind</a> — custom pieces are my favorite thing to make.</p>
+            <p>More finished paint-by-number pieces are in the <a href="portfolio.html">portfolio</a>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -232,8 +263,14 @@
     <section class="section section--about" id="about">
       <div class="container about__inner">
         <div class="about__art">
-          <div class="about__frame about__frame--main"><img src="assets/painting-2.jpg" alt="Paint-by-number piece painted by Christina" loading="lazy"></div>
-          <div class="about__frame about__frame--small"><img src="assets/painting-3.jpg" alt="Another painted piece by Christina" loading="lazy"></div>
+          <div class="about__frame about__frame--main"><picture>
+  <source type="image/webp" srcset="assets/painting-2-400.webp 400w, assets/painting-2-800.webp 800w, assets/painting-2-1050.webp 1050w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+  <img src="assets/painting-2.jpg" alt="Paint-by-number piece painted by Christina" loading="lazy">
+</picture></div>
+          <div class="about__frame about__frame--small"><picture>
+  <source type="image/webp" srcset="assets/painting-3-400.webp 400w, assets/painting-3-800.webp 800w, assets/painting-3-1050.webp 1050w" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">
+  <img src="assets/painting-3.jpg" alt="Another painted piece by Christina" loading="lazy">
+</picture></div>
           <div class="about__stamp"><svg><use href="#i-heart"/></svg><span>made with<br>love</span></div>
         </div>
         <div class="about__copy">
@@ -652,6 +689,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=b6f36825"></script>
+  <script src="app.js?v=53055a3d"></script>
 </body>
 </html>

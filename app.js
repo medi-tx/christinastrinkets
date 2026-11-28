@@ -85,6 +85,14 @@ const money = new Intl.NumberFormat("en-US", {
 
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
+const supportsWebP = (() => {
+  try {
+    return document.createElement("canvas").toDataURL("image/webp").startsWith("data:image/webp");
+  } catch {
+    return false;
+  }
+})();
+
 let toastTimer;
 function showToast(message) {
   const toast = $("#toast");
@@ -442,7 +450,7 @@ function showLightboxImage(index) {
   const tile = list[lightboxIndex];
   const img = $("#lightbox-img");
   if (img) {
-    img.src = tile.dataset.full;
+    img.src = (supportsWebP && tile.dataset.fullWebp) || tile.dataset.full;
     img.alt = $("img", tile)?.alt || "";
   }
   const caption = $("#lightbox-caption");
