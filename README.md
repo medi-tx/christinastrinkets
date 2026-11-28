@@ -125,7 +125,7 @@ Two Christmas dish towel photos are in `assets/` as `christmas-towel-1.jpg` and 
 
 ## Colors and fonts
 
-All colors are CSS variables at the top of **`styles.css`** under `:root`. Change `--olive-700`, `--clay`, `--coral`, `--mustard`, etc. to retheme the whole site. The sage is `#9CAF88` (`--sage`), and the warm brown accents (`--clay`, `--clay-dark`, `--coral`, `--bark`) are currently `#F89A8E` and are used on decorative icons, eyebrow text, links, product chips, and the dark contact panel. Fonts are loaded from Google Fonts (Fraunces + DM Sans), with system fallbacks if they can't load.
+All colors are CSS variables at the top of **`styles.css`** under `:root`. Change `--olive-700`, `--clay`, `--coral`, `--mustard`, etc. to retheme the whole site. The sage is `#9CAF88` (`--sage`) and is used on buttons, the brand mark, and active filters; the `--olive-*` text/panel colors are deeper shades of that same sage. The warm brown accents (`--clay`, `--clay-dark`, `--coral`, `--bark`) are currently `#F89A8E` and are used on decorative icons, eyebrow text, links, product chips, and the dark contact panel. Fonts are loaded from Google Fonts (Fraunces + DM Sans), with system fallbacks if they can't load.
 
 ## What's on the page
 

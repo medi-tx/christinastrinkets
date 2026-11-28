@@ -3,13 +3,13 @@
    ========================================================= */
 
 :root {
-  --olive-900: #2f3a25;
-  --olive-800: #3d4a2e;
-  --olive-700: #4f5d3a;
-  --olive-600: #627247;
+  --olive-900: #2f3e29;
+  --olive-800: #435637;
+  --olive-700: #4f6a46;
+  --olive-600: #6f8a60;
   --sage: #9caf88;
-  --sage-light: #cbd6a6;
-  --sage-wash: #edf0e2;
+  --sage-light: #c2d0ad;
+  --sage-wash: #e9eee1;
   --cream: #f7f2e5;
   --cream-2: #f0ead9;
   --paper: #fffdf7;
@@ -111,8 +111,8 @@ svg { width: 1em; height: 1em; display: block; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
 
-.btn--olive { background: var(--olive-700); color: var(--cream); box-shadow: 0 8px 20px rgba(79, 93, 58, .22); }
-.btn--olive:hover { background: var(--olive-900); box-shadow: 0 12px 26px rgba(79, 93, 58, .3); }
+.btn--olive { background: var(--sage); color: var(--olive-900); box-shadow: 0 8px 20px rgba(79, 106, 70, .22); }
+.btn--olive:hover { background: var(--olive-800); color: var(--cream); box-shadow: 0 12px 26px rgba(79, 106, 70, .3); }
 .btn--ghost { background: transparent; color: var(--olive-800); border-color: var(--olive-600); }
 .btn--ghost:hover { background: var(--sage-wash); }
 .btn--sm { padding: 11px 18px; font-size: 13px; }
@@ -215,8 +215,8 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
   width: 41px;
   height: 41px;
   border-radius: 13px;
-  background: var(--olive-700);
-  color: var(--cream);
+  background: var(--sage);
+  color: var(--olive-900);
   display: grid;
   place-items: center;
   transform: rotate(-6deg);
@@ -471,15 +471,15 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
   height: 48px;
   border-radius: 50%;
   border: 4px solid var(--paper);
-  background: var(--olive-700);
-  color: var(--cream);
+  background: var(--sage);
+  color: var(--olive-900);
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 16px rgba(47, 58, 37, .28);
-  transition: transform .2s ease, background .2s ease;
+  box-shadow: 0 6px 16px rgba(47, 62, 41, .28);
+  transition: transform .2s ease, background .2s ease, color .2s ease;
 }
 .add-btn svg { width: 20px; height: 20px; }
-.add-btn:hover { transform: scale(1.1) rotate(8deg); background: var(--olive-900); }
+.add-btn:hover { transform: scale(1.1) rotate(8deg); background: var(--olive-800); color: var(--cream); }
 .add-btn.is-added { background: var(--clay); }
 .product-card__body { padding: 22px 22px 24px; }
 .product-card__body h3 { font-size: 22px; line-height: 1.25; }
@@ -527,7 +527,7 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
   transition: background .2s ease, color .2s ease, transform .2s ease;
 }
 .filter:hover { background: rgba(143, 160, 106, .2); transform: translateY(-2px); }
-.filter.is-active { background: var(--olive-700); color: var(--cream); border-color: var(--olive-700); }
+.filter.is-active { background: var(--sage); color: var(--olive-900); border-color: var(--sage); }
 
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; gap: 16px; }
 .gallery-tile {
@@ -743,7 +743,7 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
   color: var(--olive-800);
   padding: 0;
 }
-.form-item__qty button:hover { background: var(--sage); color: white; }
+.form-item__qty button:hover { background: var(--sage); color: var(--olive-900); }
 .form-item__qty svg { width: 12px; height: 12px; }
 .form-item__qty span { min-width: 16px; text-align: center; font-size: 12.5px; font-weight: 700; }
 
@@ -952,7 +952,7 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
 .order-item__row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
 .qty { display: flex; align-items: center; gap: 6px; }
 .qty button { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: white; color: var(--olive-800); }
-.qty button:hover { background: var(--sage); color: white; }
+.qty button:hover { background: var(--sage); color: var(--olive-900); }
 .qty svg { width: 13px; height: 13px; }
 .qty span { min-width: 14px; text-align: center; font-size: 13px; font-weight: 700; }
 .order-item__remove { margin-left: auto; background: none; border: 0; padding: 0; color: var(--clay); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; }
