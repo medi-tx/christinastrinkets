@@ -837,6 +837,7 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
 .testimonials__head { position: sticky; top: 110px; }
 .testimonials__head h2 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.12; }
 .testimonials__head .section-head__text { max-width: 460px; margin: 20px 0 0; text-align: left; }
+.testimonials__head .btn { margin-top: 24px; }
 .testimonial-note {
   display: flex;
   align-items: flex-start;
