@@ -7,7 +7,7 @@ const CONFIG = {
   makerName: "Christina",
   contactEmail: "redneckboujjie@hotmail.com",
 
-  instagramUrl: "https://instagram.com/",
+  tiktokUrl: "https://www.tiktok.com/@stinakiss10",
   etsyUrl: "https://www.etsy.com/",
 
   // Optional: paste a Formspree / FormSubmit / Netlify Forms URL here to

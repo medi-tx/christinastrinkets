@@ -25,7 +25,7 @@ const CONFIG = {
   siteName: "RedneckBoujjie",
   makerName: "Christina",
   contactEmail: "redneckboujjie@hotmail.com",
-  instagramUrl: "https://instagram.com/",
+  tiktokUrl: "https://www.tiktok.com/@stinakiss10",
   etsyUrl: "https://www.etsy.com/",
   orderEndpoint: "",
   cashAppCashtag: "stinakiss10",
@@ -36,7 +36,7 @@ These values are applied automatically everywhere they appear. You don't need to
 
 ### 2. Where order requests go
 
-By default (`orderEndpoint: ""`), submitting the form opens the visitor's email app with a neatly formatted request addressed to `contactEmail`. There's also a **"Copy details instead"** button so people can paste into Instagram/WhatsApp/email.
+By default (`orderEndpoint: ""`), submitting the form opens the visitor's email app with a neatly formatted request addressed to `contactEmail`. There's also a **"Copy details instead"** button so people can paste into TikTok/WhatsApp/email.
 
 For requests to arrive automatically instead:
 
