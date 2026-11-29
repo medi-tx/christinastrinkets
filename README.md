@@ -22,7 +22,7 @@ Open **`app.js`** and edit the `CONFIG` block at the very top:
 
 ```js
 const CONFIG = {
-  siteName: "Handmade by Christina",
+  siteName: "RedneckBoujjie",
   makerName: "Christina",
   contactEmail: "stina7324@gmail.com",
   instagramUrl: "https://instagram.com/",
@@ -180,7 +180,7 @@ The **Get yours locally** section lists the in-person shop: Gray Leopard Boutiqu
 
 It's static files, so any host works:
 
-- **GitHub Pages:** push these files to the repo root, then Settings → Pages → Deploy from a branch. For a custom domain, add a root `CNAME` file containing just `www.christinastrinkets.com`, then set the DNS records at the registrar and enable Enforce HTTPS. Both `index.html` and `portfolio.html` must be at the root for their links to work.
+- **GitHub Pages:** push these files to the repo root, then Settings → Pages → Deploy from a branch. For a custom domain, add a root `CNAME` file containing just `www.redneckboujjie.com`, then set the DNS records at the registrar and enable Enforce HTTPS. Both `index.html` and `portfolio.html` must be at the root for their links to work.
 - **Netlify / Vercel / Cloudflare Pages:** drag-and-drop the `crochet-site` folder, or connect the repo with publish directory set to `crochet-site`.
 
 GitHub's CDN can keep an old copy of CSS/JS for a few minutes. Each HTML file has a small version query (`styles.css?v=...` / `app.js?v=...`); after editing CSS or JS, change those query values in **both** HTML files to force a fresh load.

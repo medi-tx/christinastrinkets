@@ -3,7 +3,7 @@
    (name, links, email) updates. See README.md for details.
    ========================================================= */
 const CONFIG = {
-  siteName: "Handmade by Christina",
+  siteName: "RedneckBoujjie",
   makerName: "Christina",
   contactEmail: "stina7324@gmail.com",
 
