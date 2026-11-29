@@ -5,7 +5,7 @@
 const CONFIG = {
   siteName: "RedneckBoujjie",
   makerName: "Christina",
-  contactEmail: "stina7324@gmail.com",
+  contactEmail: "redneckboujjie@hotmail.com",
 
   instagramUrl: "https://instagram.com/",
   etsyUrl: "https://www.etsy.com/",
