@@ -180,8 +180,8 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
 
 /* ---------- Header ---------- */
 .announce {
-  background: var(--olive-800);
-  color: var(--cream);
+  background: var(--sage);
+  color: var(--olive-900);
   display: flex;
   align-items: center;
   justify-content: center;
