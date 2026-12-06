@@ -1061,7 +1061,9 @@ async function fileToDataUrl(file, maxDim=1600, quality=0.86){
 }
 
 function bindAdmin(){
-  $("#admin-link")?.addEventListener("click", openAdminModal);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#admin-link")) { e.preventDefault(); openAdminModal(); }
+  });
   $("#admin-close")?.addEventListener("click", closeAdminModal);
   $("#admin-modal-backdrop")?.addEventListener("click", closeAdminModal);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#admin-modal")?.hidden) closeAdminModal(); });
