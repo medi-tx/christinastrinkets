@@ -801,16 +801,25 @@ setupReveal();
 const year = $("#year");
 if (year) year.textContent = new Date().getFullYear();
 ﻿/* =========================================================
-   Admin (local device editing)
+   Admin
    - password: RedneckBoujjie6
-   - edits saved in localStorage and exported/imported as JSON
+   - content source: site-data.json (published = visible to everyone)
+   - "Save for everyone" publishes via GitHub API using a token
+     entered by admin (token stored only on this device)
    ========================================================= */
 const ADMIN_PASS = "RedneckBoujjie6";
 const ADMIN_KEY = "rb_admin_v1";
-const adminState = { authed: sessionStorage.getItem("rb_admin_authed")==="1", products: null, portfolio: null };
+const SITE_DATA_URL = "site-data.json";
+const GH_OWNER = "medi-tx";
+const GH_REPO = "christinastrinkets";
+const GH_BRANCH = "main";
+const GH_PATH = "site-data.json";
+const adminState = { authed: sessionStorage.getItem("rb_admin_authed")==="1", products: null, portfolio: null, sha: null, loaded: false };
 
 function readJSON(key, fallback){ try { const v = JSON.parse(localStorage.getItem(key)||""); return v ?? fallback; } catch { return fallback; } }
 function writeJSON(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+function getAdminToken(){ return localStorage.getItem(ADMIN_KEY + "_gh_token") || ""; }
+function setAdminToken(v){ if(v) localStorage.setItem(ADMIN_KEY + "_gh_token", v); else localStorage.removeItem(ADMIN_KEY + "_gh_token"); }
 
 function getDefaultProducts(){
   return $$(".product-card").map(card => {
@@ -942,11 +951,25 @@ function bindGalleryTiles(){
   });
 }
 
+async function loadSiteData(){
+  if (adminState.loaded) return;
+  try {
+    const res = await fetch(SITE_DATA_URL + "?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("not found");
+    const data = await res.json();
+    adminState.products = Array.isArray(data.products) ? data.products : null;
+    adminState.portfolio = Array.isArray(data.portfolio) ? data.portfolio : null;
+    adminState.loaded = true;
+    if (adminState.products && $("#product-grid")) { renderProductsFromData(adminState.products); renderOrder(); }
+    if (adminState.portfolio && $("#gallery")) { renderPortfolioFromData(adminState.portfolio); }
+  } catch (e) {
+    // fallback to built-in HTML content
+    adminState.loaded = true;
+  }
+}
+
 function loadAdminData(){
-  adminState.products = readJSON(ADMIN_KEY + "_products", null);
-  adminState.portfolio = readJSON(ADMIN_KEY + "_portfolio", null);
-  if (adminState.products && $("#product-grid")) { renderProductsFromData(adminState.products); renderOrder(); }
-  if (adminState.portfolio && $("#gallery")) { renderPortfolioFromData(adminState.portfolio); }
+  // kept for compatibility; real loading is async in bootAdmin
 }
 ﻿function openAdminModal(){
   const modal = $("#admin-modal");
@@ -966,6 +989,12 @@ function closeAdminModal(){
   const err = $("#admin-login-error"); if (err) { err.hidden = true; err.textContent = ""; }
   const pw = $("#admin-password"); if (pw) pw.value = "";
 }
+function adminStatus(msg, type){
+  const el = $("#admin-status"); if(!el) return;
+  el.textContent = msg || "";
+  el.className = "admin-status" + (type ? " is-" + type : "");
+}
+
 function syncAdminUI(){
   const authed = !!adminState.authed;
   const login = $("#admin-login-form");
@@ -978,10 +1007,102 @@ function syncAdminUI(){
   const hasGallery = !!document.querySelector("#gallery");
   if (prodSec) prodSec.hidden = !hasProducts;
   if (portSec) portSec.hidden = !hasGallery;
+  const token = $("#admin-gh-token"); if (token && !token.value) token.value = getAdminToken();
   if (authed) {
     ensureAdminDataLoaded();
     if (hasProducts) renderAdminProducts();
     if (hasGallery) renderAdminPortfolio();
+  }
+}
+
+async function ghPutFile(path, contentBase64, message, token, sha){
+  const headers = { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" };
+  const api = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + path;
+  const body = { message, content: contentBase64, branch: GH_BRANCH };
+  if (sha) body.sha = sha;
+  const res = await fetch(api, { method:"PUT", headers, body: JSON.stringify(body) });
+  const out = await res.json().catch(()=> ({}));
+  if (!res.ok) throw new Error(out && out.message ? out.message : ("GitHub API error " + res.status));
+  return out;
+}
+
+async function uploadDataUrlAsset(dataUrl, nameHint, token){
+  const m = String(dataUrl).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+  if (!m) return dataUrl;
+  const ext = m[1].includes("png") ? "png" : (m[1].includes("webp") ? "webp" : "jpg");
+  const safe = slugify(nameHint || "image").slice(0, 40) || "image";
+  const path = "assets/uploads/" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + "-" + safe + "." + ext;
+  await ghPutFile(path, m[2], "Upload site image", token);
+  return path;
+}
+
+async function externalizeImages(list, token, labelPrefix){
+  for (const item of list) {
+    for (const key of ["image","full"]) {
+      const v = item[key];
+      if (typeof v === "string" && v.startsWith("data:image/")) {
+        adminStatus("Uploading " + (labelPrefix||"image") + "...", "");
+        item[key] = await uploadDataUrlAsset(v, item.name || item.label || "image", token);
+      }
+    }
+  }
+}
+
+async function publishSiteData(){
+  ensureAdminDataLoaded();
+  const token = getAdminToken();
+  if (!token) {
+    adminStatus("Add a GitHub token in Publish settings first (one time on this device).", "error");
+    const det = document.querySelector(".admin-token"); if (det) det.open = true;
+    $("#admin-gh-token")?.focus();
+    return;
+  }
+  const btn = $("#admin-publish");
+  if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
+  adminStatus("Publishing changes to the live site...", "");
+  try {
+    const headers = { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" };
+    const api = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + GH_PATH;
+
+    // Load latest published data so we don't wipe a section edited on another page.
+    const getRes = await fetch(api + "?ref=" + encodeURIComponent(GH_BRANCH), { headers });
+    let sha = adminState.sha;
+    let latest = null;
+    if (getRes.ok) {
+      const cur = await getRes.json();
+      sha = cur.sha || sha;
+      if (cur.content) {
+        try { latest = JSON.parse(decodeURIComponent(escape(atob(String(cur.content).replace(/\n/g,""))))); } catch {}
+      }
+    }
+
+    const products = Array.isArray(adminState.products) ? adminState.products : (latest?.products || (document.querySelector('#product-grid') ? getDefaultProducts() : null));
+    const portfolio = Array.isArray(adminState.portfolio) ? adminState.portfolio : (latest?.portfolio || (document.querySelector('#gallery') ? getDefaultPortfolio() : null));
+    if (!Array.isArray(products) || !Array.isArray(portfolio)) {
+      throw new Error("Open the home page and portfolio page once so content can load, then try again.");
+    }
+
+    // Upload any new data-URL photos as real files so site-data.json stays small.
+    await externalizeImages(products, token, "product photo");
+    await externalizeImages(portfolio, token, "portfolio photo");
+
+    const payload = { version:1, updatedAt:new Date().toISOString(), products, portfolio };
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2) + "\n")));
+    const body = { message: "Update site content", content, branch: GH_BRANCH };
+    if (sha) body.sha = sha;
+    const putRes = await fetch(api, { method:"PUT", headers, body: JSON.stringify(body) });
+    const out = await putRes.json().catch(()=> ({}));
+    if (!putRes.ok) {
+      const msg = out && out.message ? out.message : ("Publish failed (" + putRes.status + ")");
+      throw new Error(msg);
+    }
+    adminState.sha = out.content?.sha || sha;
+    adminStatus("Saved! Live site will update for everyone in a minute or two.", "ok");
+    showToast("Saved for everyone");
+  } catch (e) {
+    adminStatus("Could not publish: " + (e.message || e) + ". You can still Export backup.", "error");
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Save for everyone"; }
   }
 }
 function ensureAdminDataLoaded(){
@@ -989,8 +1110,8 @@ function ensureAdminDataLoaded(){
   if ($("#gallery") && !adminState.portfolio) adminState.portfolio = getDefaultPortfolio();
 }
 
-function saveAdminProducts(){ if (adminState.products) { writeJSON(ADMIN_KEY + "_products", adminState.products); renderProductsFromData(adminState.products); renderOrder(); } }
-function saveAdminPortfolio(){ if (adminState.portfolio) { writeJSON(ADMIN_KEY + "_portfolio", adminState.portfolio); renderPortfolioFromData(adminState.portfolio); } }
+function saveAdminProducts(){ if (adminState.products) { renderProductsFromData(adminState.products); renderOrder(); } }
+function saveAdminPortfolio(){ if (adminState.portfolio) { renderPortfolioFromData(adminState.portfolio); } }
 
 function renderAdminProducts(){
   const wrap = $("#admin-products-list"); if (!wrap) return;
@@ -1083,12 +1204,13 @@ function bindAdmin(){
     }
   });
 
-  $("#admin-logout")?.addEventListener("click", () => { adminState.authed = false; sessionStorage.removeItem("rb_admin_authed"); syncAdminUI(); });
-  $("#admin-reset")?.addEventListener("click", () => {
-    if (!confirm("Reset admin changes on this device?")) return;
-    localStorage.removeItem(ADMIN_KEY + "_products");
-    localStorage.removeItem(ADMIN_KEY + "_portfolio");
-    location.reload();
+  $("#admin-logout")?.addEventListener("click", () => { adminState.authed = false; sessionStorage.removeItem("rb_admin_authed"); syncAdminUI(); adminStatus(""); });
+  $("#admin-reset")?.addEventListener("click", async () => {
+    if (!confirm("Reload the published site content? Unsaved draft edits on this page will be replaced.")) return;
+    adminState.loaded = false; adminState.products = null; adminState.portfolio = null; adminState.sha = null;
+    await loadSiteData();
+    syncAdminUI();
+    adminStatus("Reloaded published content.", "ok");
   });
 
   $("#admin-export")?.addEventListener("click", () => {
@@ -1110,7 +1232,8 @@ function bindAdmin(){
       if (Array.isArray(data.products)) { adminState.products = data.products; saveAdminProducts(); }
       if (Array.isArray(data.portfolio)) { adminState.portfolio = data.portfolio; saveAdminPortfolio(); }
       syncAdminUI();
-      showToast("Admin data imported");
+      adminStatus("Imported. Click \"Save for everyone\" to publish.", "ok");
+      showToast("Import loaded (not published yet)");
     } catch { alert("Could not import that file."); }
     e.target.value = "";
   });
@@ -1127,6 +1250,9 @@ function bindAdmin(){
     adminState.portfolio.unshift({ category:"crochet", full:"", fullWebp:"", caption:"", alt:"", label:"New photo", image:"", imageSrcset:"", imageWebp:"", wide:false, tall:false, art:false });
     saveAdminPortfolio(); renderAdminPortfolio();
   });
+
+  $("#admin-publish")?.addEventListener("click", publishSiteData);
+  $("#admin-gh-token")?.addEventListener("input", (e) => { setAdminToken(e.target.value.trim()); });
 
   $("#admin-products-list")?.addEventListener("input", (e) => {
     const card = e.target.closest("[data-admin-product]"); if (!card) return;
@@ -1181,8 +1307,8 @@ function bindAdmin(){
 document.addEventListener("DOMContentLoaded", () => {
   // in case DOMContentLoaded already fired, this won't run; we also call directly below
 });
-function bootAdmin(){
-  loadAdminData();
+async function bootAdmin(){
   bindAdmin();
+  await loadSiteData();
 }
 bootAdmin();

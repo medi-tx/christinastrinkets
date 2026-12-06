@@ -1305,3 +1305,10 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
   .admin-thumb{width:140px}
   .admin-fields{grid-template-columns:1fr}
 }
+
+.admin-status{min-height:1.2em;font-size:14px;color:var(--muted);margin:8px 0 0}
+.admin-status.is-error{color:#9a3d2f}
+.admin-status.is-ok{color:var(--olive-700)}
+.admin-token{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffaf1}
+.admin-token summary{cursor:pointer;color:var(--muted);font-size:13px}
+.admin-token[open] summary{margin-bottom:4px}

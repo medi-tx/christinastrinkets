@@ -14,6 +14,17 @@ npx serve .
 
 Then visit the URL it prints.
 
+## Admin (edit products/portfolio)
+
+There is a hidden admin sign-in on the site (tiny dot in the footer). Password: `RedneckBoujjie6`.
+
+- The live content is stored in `site-data.json` (products + portfolio). Everyone sees this file.
+- In admin, edits are drafts until you click **Save for everyone**.
+- **Save for everyone** publishes `site-data.json` to GitHub (so the live GitHub Pages site updates for all visitors). It needs a GitHub token with write access to this repo, entered once in **Publish settings** (stored only on that device/browser).
+- You can also **Export backup** / **Import** JSON.
+
+If you prefer, you can also edit `site-data.json` directly in the repo.
+
 ## The 6 things to change before sharing
 
 ### 1. Name, email and social links

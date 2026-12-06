@@ -250,12 +250,22 @@
 
         <div class="admin-panel" id="admin-panel" hidden>
           <div class="admin-actions">
-            <button class="btn btn--ghost btn--sm" id="admin-export" type="button">Export changes</button>
+            <button class="btn btn--olive btn--sm" id="admin-publish" type="button">Save for everyone</button>
+            <button class="btn btn--ghost btn--sm" id="admin-export" type="button">Export backup</button>
             <label class="btn btn--ghost btn--sm admin-import-label">Import <input id="admin-import" type="file" accept="application/json" hidden></label>
-            <button class="btn btn--ghost btn--sm" id="admin-reset" type="button">Reset</button>
-            <button class="btn btn--olive btn--sm" id="admin-logout" type="button">Sign out</button>
+            <button class="btn btn--ghost btn--sm" id="admin-reset" type="button">Reload published</button>
+            <button class="btn btn--ghost btn--sm" id="admin-logout" type="button">Sign out</button>
           </div>
-          <p class="admin-note">Changes save in this browser. Export the JSON file to copy your edits to another device.</p>
+          <p class="admin-note">Edits here are drafts until you click <strong>Save for everyone</strong>. That publishes the live site for all visitors.</p>
+          <details class="admin-token">
+            <summary>Publish settings</summary>
+            <div class="field" style="margin-top:10px;">
+              <label for="admin-gh-token">GitHub token (stored only on this device)</label>
+              <input id="admin-gh-token" type="password" autocomplete="off" placeholder="Paste a GitHub token with repo access">
+            </div>
+            <p class="admin-note" style="margin-top:8px;">Needed once per device to publish changes to the live site. The token is not shown to visitors.</p>
+          </details>
+          <p class="admin-status" id="admin-status" aria-live="polite"></p>
 
           <section class="admin-section" id="admin-products-section">
             <div class="admin-section__head">
@@ -282,6 +292,9 @@
   <script src="app.js?v=eac9db2c"></script>
 </body>
 </html>
+
+
+
 
 
 
