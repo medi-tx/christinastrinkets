@@ -317,5 +317,13 @@
       "art": true
     }
   ],
-  "inventory": []
+  "inventory": [
+    {
+      "name": "Towel rag",
+      "qty": 1,
+      "makes": 2,
+      "notes": "1 rag = 2 crocheted dish rags",
+      "image": ""
+    }
+  ]
 }

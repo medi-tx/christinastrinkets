@@ -1239,16 +1239,47 @@ function renderAdminPortfolio(){
     </div>`).join("") || `<p class="admin-note">No portfolio photos yet.</p>`;
 }
 
+function inventoryMakes(item){
+  const n = Number(item?.makes);
+  return Number.isFinite(n) && n > 0 ? n : 1;
+}
+function inventoryQty(item){
+  const raw = item?.qty;
+  if (typeof raw === "number" && Number.isFinite(raw)) return Math.max(0, raw);
+  const m = String(raw ?? "").match(/-?\d+(?:\.\d+)?/);
+  const n = m ? Number(m[0]) : 0;
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+function inventoryTotal(item){
+  return inventoryQty(item) * inventoryMakes(item);
+}
+
 function renderAdminInventory(){
   const wrap = $("#admin-inventory-list"); if (!wrap) return;
   const list = adminState.inventory || [];
-  wrap.innerHTML = list.map((p, idx) => `
+  const summary = list.map((p) => {
+    const makes = inventoryMakes(p);
+    const qty = inventoryQty(p);
+    const total = qty * makes;
+    const name = p.name || "Item";
+    return `<div class="admin-mini"><strong>${escapeHtml(name)}:</strong> ${qty} on hand × ${makes} = <strong>${total}</strong> available</div>`;
+  }).join("");
+
+  wrap.innerHTML = `
+    <div class="admin-card" style="background:#fffdf8">
+      <div class="admin-section__head" style="margin-bottom:8px;"><h3 style="font-size:18px;margin:0;">Auto count</h3></div>
+      <p class="admin-note" style="margin-bottom:8px;">Example: 1 towel rag on hand and "makes 2" = 2 crocheted dish rags available.</p>
+      <div id="admin-inventory-summary">${summary || '<p class="admin-note" style="margin:0;">Add inventory items below to see totals.</p>'}</div>
+    </div>
+  ` + (list.map((p, idx) => `
     <div class="admin-card" data-admin-inventory="${idx}">
       <div class="admin-card__grid">
         <img class="admin-thumb" src="${escapeHtml(p.image || "")}" alt="">
         <div class="admin-fields">
           <div class="field"><label>Item</label><input data-ai="name" value="${escapeHtml(p.name||"")}"></div>
-          <div class="field"><label>Qty / status</label><input data-ai="qty" value="${escapeHtml(p.qty||"")}"></div>
+          <div class="field"><label>On hand (number)</label><input data-ai="qty" type="number" min="0" step="1" value="${escapeHtml(String(p.qty ?? 0))}"></div>
+          <div class="field"><label>Makes how many?</label><input data-ai="makes" type="number" min="1" step="1" value="${escapeHtml(String(p.makes ?? 1))}"></div>
+          <div class="field"><label>Available total (auto)</label><input value="${escapeHtml(String(inventoryTotal(p)))}" readonly></div>
           <div class="field field--full"><label>Notes</label><textarea data-ai="notes" rows="2">${escapeHtml(p.notes||"")}</textarea></div>
           <div class="field field--full"><label>Photo (upload)</label><input data-ai-image type="file" accept="image/*"><div class="admin-mini">${escapeHtml((p.image||"").slice(0,80))}</div></div>
         </div>
@@ -1258,7 +1289,7 @@ function renderAdminInventory(){
         <button class="btn btn--ghost btn--sm" data-ai-move="1" type="button">Down</button>
         <button class="btn btn--ghost btn--sm" data-ai-delete type="button">Remove</button>
       </div>
-    </div>`).join("") || `<p class="admin-note">No inventory items yet.</p>`;
+    </div>`).join("") || `<p class="admin-note">No inventory items yet.</p>`);
 }
 
 async function fileToDataUrl(file, maxDim=1600, quality=0.86){
@@ -1354,7 +1385,7 @@ function bindAdmin(){
 
   $("#admin-add-inventory")?.addEventListener("click", () => {
     ensureAdminDataLoaded();
-    adminState.inventory.unshift({ name:"New inventory item", qty:"1", notes:"", image:"" });
+    adminState.inventory.unshift({ name:"Towel rag", qty:1, makes:2, notes:"1 rag = 2 crocheted dish rags", image:"" });
     renderAdminInventory();
   });
 
@@ -1415,8 +1446,21 @@ function bindAdmin(){
     const card = e.target.closest("[data-admin-inventory]"); if (!card) return;
     const idx = Number(card.dataset.adminInventory); const p = adminState.inventory?.[idx]; if (!p) return;
     const key = e.target.dataset.ai; if (!key) return;
-    p[key] = e.target.value;
+    if (key === "qty" || key === "makes") p[key] = Number(e.target.value || 0);
+    else p[key] = e.target.value;
     saveAdminInventory();
+    const totalInput = card.querySelector('input[readonly]');
+    if (totalInput) totalInput.value = String(inventoryTotal(p));
+    const summaryEl = document.querySelector('#admin-inventory-summary');
+    if (summaryEl) {
+      const list = adminState.inventory || [];
+      summaryEl.innerHTML = list.map((it) => {
+        const makes = inventoryMakes(it);
+        const qty = inventoryQty(it);
+        const total = qty * makes;
+        return `<div class="admin-mini"><strong>${escapeHtml(it.name || "Item")}:</strong> ${qty} on hand × ${makes} = <strong>${total}</strong> available</div>`;
+      }).join("") || '<p class="admin-note" style="margin:0;">Add inventory items below to see totals.</p>';
+    }
   });
 
   $("#admin-inventory-list")?.addEventListener("click", (e) => {
