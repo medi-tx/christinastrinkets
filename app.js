@@ -349,10 +349,12 @@ const drawerBackdrop = $("#drawer-backdrop");
 let lastFocused = null;
 
 function updateBodyLock() {
+  const adminModal = document.querySelector("#admin-modal");
   const locked =
     (drawer && !drawer.hidden) ||
     (lightbox && !lightbox.hidden) ||
-    (primaryNav && primaryNav.classList.contains("is-open"));
+    (primaryNav && primaryNav.classList.contains("is-open")) ||
+    (adminModal && !adminModal.hidden);
   document.body.style.overflow = locked ? "hidden" : "";
 }
 
@@ -418,7 +420,7 @@ document.addEventListener("click", (event) => {
 /* ---------------------------------------------------------
    Portfolio filters + lightbox
    --------------------------------------------------------- */
-const tiles = $$(".gallery-tile");
+let tiles = $$(".gallery-tile");
 
 $$(".filter").forEach((filter) => {
   filter.addEventListener("click", () => {
@@ -798,3 +800,387 @@ renderOrder();
 setupReveal();
 const year = $("#year");
 if (year) year.textContent = new Date().getFullYear();
+﻿/* =========================================================
+   Admin (local device editing)
+   - password: RedneckBoujjie6
+   - edits saved in localStorage and exported/imported as JSON
+   ========================================================= */
+const ADMIN_PASS = "RedneckBoujjie6";
+const ADMIN_KEY = "rb_admin_v1";
+const adminState = { authed: sessionStorage.getItem("rb_admin_authed")==="1", products: null, portfolio: null };
+
+function readJSON(key, fallback){ try { const v = JSON.parse(localStorage.getItem(key)||""); return v ?? fallback; } catch { return fallback; } }
+function writeJSON(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+
+function getDefaultProducts(){
+  return $$(".product-card").map(card => {
+    const img = $("img", card);
+    const source = $("source[type='image/webp']", card);
+    const addBtn = $("[data-add]", card);
+    const descEl = $(".product-card__body p", card);
+    return {
+      id: card.dataset.id || slugify($("h3",card)?.textContent || "item"),
+      name: card.dataset.name || $("h3",card)?.textContent?.trim() || "Item",
+      price: Number(card.dataset.price || 0) || 0,
+      image: card.dataset.image || img?.getAttribute("src") || "",
+      imageSrcset: img?.getAttribute("srcset") || "",
+      imageWebp: source?.getAttribute("srcset") || "",
+      alt: img?.getAttribute("alt") || "",
+      chip: $(".chip", card)?.textContent?.trim() || "",
+      chipClass: $(".chip--coral", card) ? "chip chip--coral" : "chip",
+      desc: descEl?.textContent?.trim() || "",
+      descHtml: descEl?.innerHTML?.trim() || "",
+      tag: $(".product-card__tag", card)?.textContent?.trim() || "",
+      requestLabel: $(".pay-btn", card)?.textContent?.trim() || "Request this",
+      buttonId: addBtn?.dataset.add || card.dataset.id || "",
+      art: card.classList.contains("product-card--art")
+    };
+  });
+}
+
+function getDefaultPortfolio(){
+  return $$(".gallery-tile").map(tile => {
+    const img = $("img", tile);
+    const source = $("source[type='image/webp']", tile);
+    const categories = (tile.dataset.category || "").split(/\s+/).filter(Boolean);
+    return {
+      category: categories.join(" ") || "crochet",
+      full: tile.dataset.full || img?.getAttribute("src") || "",
+      fullWebp: tile.dataset.fullWebp || "",
+      caption: tile.dataset.caption || "",
+      alt: img?.getAttribute("alt") || "",
+      label: $(".gallery-tile__label", tile)?.textContent?.trim() || "",
+      image: img?.getAttribute("src") || tile.dataset.full || "",
+      imageSrcset: img?.getAttribute("srcset") || "",
+      imageWebp: source?.getAttribute("srcset") || "",
+      wide: tile.classList.contains("gallery-tile--wide"),
+      tall: tile.classList.contains("gallery-tile--tall"),
+      art: tile.classList.contains("gallery-tile--art")
+    };
+  });
+}
+
+function slugify(s){ return String(s||"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "item"; }
+
+function moneyText(price){
+  if (!price) return "Price on request";
+  return money.format(price);
+}
+
+function productPictureHTML(p){
+  const webp = p.imageWebp ? `<source type="image/webp" srcset="${escapeHtml(p.imageWebp)}" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">` : "";
+  const srcset = p.imageSrcset ? ` srcset="${escapeHtml(p.imageSrcset)}"` : "";
+  return `<picture>${webp}<img src="${escapeHtml(p.image)}"${srcset} sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw" alt="${escapeHtml(p.alt||p.name)}" loading="lazy"></picture>`;
+}
+
+function portfolioPictureHTML(p, eager){
+  const webp = p.imageWebp ? `<source type="image/webp" srcset="${escapeHtml(p.imageWebp)}" sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw">` : "";
+  const srcset = p.imageSrcset ? ` srcset="${escapeHtml(p.imageSrcset)}"` : "";
+  return `<picture>${webp}<img src="${escapeHtml(p.image)}"${srcset} sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw" alt="${escapeHtml(p.alt||p.label||p.caption)}" loading="${eager?"eager":"lazy"}"></picture>`;
+}
+
+function escapeHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function renderProductsFromData(list){
+  const grid = $("#product-grid");
+  if (!grid) return;
+  products.clear();
+  grid.innerHTML = list.map(p => {
+    const priceNum = Number(p.price || 0) || 0;
+    const priceLabel = priceNum ? `<strong>${money.format(priceNum)}</strong>` : `<strong>Price on request</strong>`;
+    const id = p.id || slugify(p.name);
+    const btnId = p.buttonId || id;
+    products.set(id, { id, name: p.name, price: priceNum, image: p.image });
+    return `
+      <article class="product-card${p.art ? " product-card--art" : ""}" data-id="${escapeHtml(id)}" data-name="${escapeHtml(p.name)}" data-price="${priceNum}" data-image="${escapeHtml(p.image)}">
+        <div class="product-card__media">
+          ${productPictureHTML(p)}
+          <span class="${escapeHtml(p.chipClass||"chip")}">${escapeHtml(p.chip || "Crochet")}</span>
+          <button class="add-btn" type="button" data-add="${escapeHtml(btnId)}" aria-label="Add ${escapeHtml(p.name)} to your order"><svg><use href="#i-plus"/></svg></button>
+        </div>
+        <div class="product-card__body">
+          <h3>${escapeHtml(p.name)}</h3>
+          <p>${p.descHtml ? p.descHtml : escapeHtml(p.desc||"")}</p>
+          <div class="product-card__foot"><span>${priceLabel}</span><span class="dotted-line"></span><span class="product-card__tag">${escapeHtml(p.tag||"")}</span></div>
+          <a class="pay-btn" href="#order">${escapeHtml(p.requestLabel||"Request this")}</a>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function renderPortfolioFromData(list){
+  const gallery = $("#gallery");
+  if (!gallery) return;
+  gallery.innerHTML = list.map((p, i) => {
+    const classes = ["gallery-tile", p.wide ? "gallery-tile--wide" : "", p.tall ? "gallery-tile--tall" : "", p.art ? "gallery-tile--art" : ""].filter(Boolean).join(" ");
+    const fullWebp = p.fullWebp ? ` data-full-webp="${escapeHtml(p.fullWebp)}"` : "";
+    return `
+      <button class="${classes}" type="button" data-category="${escapeHtml(p.category||"crochet")}" data-full="${escapeHtml(p.full||p.image)}"${fullWebp} data-caption="${escapeHtml(p.caption||"")}" aria-label="View ${escapeHtml(p.label||p.caption||"photo")}">
+        ${portfolioPictureHTML(p, i < 2)}
+        <span class="gallery-tile__label">${escapeHtml(p.label||"")}</span>
+      </button>`;
+  }).join("");
+  // rebind tile references used by lightbox
+  tiles.splice(0, tiles.length, ...$$(".gallery-tile"));
+  bindGalleryTiles();
+  applyActiveFilter();
+}
+
+function applyActiveFilter(){
+  const active = $(".filter.is-active")?.dataset.filter || "all";
+  $$(".gallery-tile").forEach((tile) => {
+    const categories = (tile.dataset.category || "").split(/\s+/);
+    tile.hidden = active !== "all" && !categories.includes(active);
+  });
+}
+
+function bindGalleryTiles(){
+  $$(".gallery-tile").forEach((tile) => {
+    if (tile.dataset.bound === "1") return;
+    tile.dataset.bound = "1";
+    tile.addEventListener("click", () => openLightbox(visibleTiles().indexOf(tile)));
+  });
+}
+
+function loadAdminData(){
+  adminState.products = readJSON(ADMIN_KEY + "_products", null);
+  adminState.portfolio = readJSON(ADMIN_KEY + "_portfolio", null);
+  if (adminState.products && $("#product-grid")) { renderProductsFromData(adminState.products); renderOrder(); }
+  if (adminState.portfolio && $("#gallery")) { renderPortfolioFromData(adminState.portfolio); }
+}
+﻿function openAdminModal(){
+  const modal = $("#admin-modal");
+  if (!modal) return;
+  modal.hidden = false;
+  modal.setAttribute("aria-hidden","false");
+  syncAdminUI();
+  updateBodyLock();
+  ($("#admin-password") || $("#admin-close"))?.focus();
+}
+function closeAdminModal(){
+  const modal = $("#admin-modal");
+  if (!modal) return;
+  modal.hidden = true;
+  modal.setAttribute("aria-hidden","true");
+  updateBodyLock();
+  const err = $("#admin-login-error"); if (err) { err.hidden = true; err.textContent = ""; }
+  const pw = $("#admin-password"); if (pw) pw.value = "";
+}
+function syncAdminUI(){
+  const authed = !!adminState.authed;
+  const login = $("#admin-login-form");
+  const panel = $("#admin-panel");
+  if (login) login.hidden = authed;
+  if (panel) panel.hidden = !authed;
+  const prodSec = $("#admin-products-section");
+  const portSec = $("#admin-portfolio-section");
+  const hasProducts = !!document.querySelector("#product-grid");
+  const hasGallery = !!document.querySelector("#gallery");
+  if (prodSec) prodSec.hidden = !hasProducts;
+  if (portSec) portSec.hidden = !hasGallery;
+  if (authed) {
+    ensureAdminDataLoaded();
+    if (hasProducts) renderAdminProducts();
+    if (hasGallery) renderAdminPortfolio();
+  }
+}
+function ensureAdminDataLoaded(){
+  if ($("#product-grid") && !adminState.products) adminState.products = getDefaultProducts();
+  if ($("#gallery") && !adminState.portfolio) adminState.portfolio = getDefaultPortfolio();
+}
+
+function saveAdminProducts(){ if (adminState.products) { writeJSON(ADMIN_KEY + "_products", adminState.products); renderProductsFromData(adminState.products); renderOrder(); } }
+function saveAdminPortfolio(){ if (adminState.portfolio) { writeJSON(ADMIN_KEY + "_portfolio", adminState.portfolio); renderPortfolioFromData(adminState.portfolio); } }
+
+function renderAdminProducts(){
+  const wrap = $("#admin-products-list"); if (!wrap) return;
+  const list = adminState.products || [];
+  wrap.innerHTML = list.map((p, idx) => `
+    <div class="admin-card" data-admin-product="${idx}">
+      <div class="admin-card__grid">
+        <img class="admin-thumb" src="${escapeHtml(p.image || "")}" alt="">
+        <div class="admin-fields">
+          <div class="field"><label>Name</label><input data-ap="name" value="${escapeHtml(p.name||"")}"></div>
+          <div class="field"><label>Price (number, 0 = request)</label><input data-ap="price" type="number" min="0" step="1" value="${escapeHtml(String(p.price ?? 0))}"></div>
+          <div class="field"><label>Chip</label><input data-ap="chip" value="${escapeHtml(p.chip||"")}"></div>
+          <div class="field"><label>Tag (small right text)</label><input data-ap="tag" value="${escapeHtml(p.tag||"")}"></div>
+          <div class="field field--full"><label>Description</label><textarea data-ap="desc" rows="2">${escapeHtml(p.desc||"")}</textarea></div>
+          <div class="field field--full"><label>Image (upload to replace)</label><input data-ap-image type="file" accept="image/*"><div class="admin-mini">${escapeHtml((p.image||"").slice(0,80))}</div></div>
+        </div>
+      </div>
+      <div class="admin-card__row">
+        <button class="btn btn--ghost btn--sm" data-ap-move="-1" type="button">Up</button>
+        <button class="btn btn--ghost btn--sm" data-ap-move="1" type="button">Down</button>
+        <button class="btn btn--ghost btn--sm" data-ap-delete type="button">Remove</button>
+      </div>
+    </div>`).join("") || `<p class="admin-note">No products yet.</p>`;
+}
+
+function renderAdminPortfolio(){
+  const wrap = $("#admin-portfolio-list"); if (!wrap) return;
+  const list = adminState.portfolio || [];
+  wrap.innerHTML = list.map((p, idx) => `
+    <div class="admin-card" data-admin-portfolio="${idx}">
+      <div class="admin-card__grid">
+        <img class="admin-thumb" src="${escapeHtml(p.image || p.full || "")}" alt="">
+        <div class="admin-fields">
+          <div class="field"><label>Label</label><input data-ag="label" value="${escapeHtml(p.label||"")}"></div>
+          <div class="field"><label>Category (crochet painting gifts)</label><input data-ag="category" value="${escapeHtml(p.category||"")}"></div>
+          <div class="field field--full"><label>Caption</label><input data-ag="caption" value="${escapeHtml(p.caption||"")}"></div>
+          <div class="field"><label><input data-ag="art" type="checkbox" ${p.art?"checked":""}> Art style tile</label></div>
+          <div class="field"><label><input data-ag="wide" type="checkbox" ${p.wide?"checked":""}> Wide</label></div>
+          <div class="field"><label><input data-ag="tall" type="checkbox" ${p.tall?"checked":""}> Tall</label></div>
+          <div class="field field--full"><label>Photo (upload to replace)</label><input data-ag-image type="file" accept="image/*"><div class="admin-mini">${escapeHtml((p.image||"").slice(0,80))}</div></div>
+        </div>
+      </div>
+      <div class="admin-card__row">
+        <button class="btn btn--ghost btn--sm" data-ag-move="-1" type="button">Up</button>
+        <button class="btn btn--ghost btn--sm" data-ag-move="1" type="button">Down</button>
+        <button class="btn btn--ghost btn--sm" data-ag-delete type="button">Remove</button>
+      </div>
+    </div>`).join("") || `<p class="admin-note">No portfolio photos yet.</p>`;
+}
+
+async function fileToDataUrl(file, maxDim=1600, quality=0.86){
+  const data = await new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(new Error("read failed"));
+    r.readAsDataURL(file);
+  });
+  // resize via canvas if possible
+  const img = await new Promise((resolve, reject) => { const i = new Image(); i.onload=()=>resolve(i); i.onerror=reject; i.src=data; });
+  const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+  if (scale >= 1 && String(data).length < 1200000) return data;
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(img.width * scale));
+  c.height = Math.max(1, Math.round(img.height * scale));
+  const ctx = c.getContext("2d");
+  ctx.drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg", quality);
+}
+
+function bindAdmin(){
+  $("#admin-link")?.addEventListener("click", openAdminModal);
+  $("#admin-close")?.addEventListener("click", closeAdminModal);
+  $("#admin-modal-backdrop")?.addEventListener("click", closeAdminModal);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#admin-modal")?.hidden) closeAdminModal(); });
+
+  $("#admin-login-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pw = $("#admin-password")?.value || "";
+    const err = $("#admin-login-error");
+    if (pw === ADMIN_PASS) {
+      adminState.authed = true;
+      sessionStorage.setItem("rb_admin_authed","1");
+      if (err) { err.hidden = true; err.textContent = ""; }
+      syncAdminUI();
+      showToast("Admin signed in");
+    } else {
+      if (err) { err.hidden = false; err.textContent = "Wrong password."; }
+    }
+  });
+
+  $("#admin-logout")?.addEventListener("click", () => { adminState.authed = false; sessionStorage.removeItem("rb_admin_authed"); syncAdminUI(); });
+  $("#admin-reset")?.addEventListener("click", () => {
+    if (!confirm("Reset admin changes on this device?")) return;
+    localStorage.removeItem(ADMIN_KEY + "_products");
+    localStorage.removeItem(ADMIN_KEY + "_portfolio");
+    location.reload();
+  });
+
+  $("#admin-export")?.addEventListener("click", () => {
+    ensureAdminDataLoaded();
+    const payload = { version:1, exportedAt:new Date().toISOString(), products: adminState.products||[], portfolio: adminState.portfolio||[] };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "redneckboujjie-site-data.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  $("#admin-import")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0]; if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (Array.isArray(data.products)) { adminState.products = data.products; saveAdminProducts(); }
+      if (Array.isArray(data.portfolio)) { adminState.portfolio = data.portfolio; saveAdminPortfolio(); }
+      syncAdminUI();
+      showToast("Admin data imported");
+    } catch { alert("Could not import that file."); }
+    e.target.value = "";
+  });
+
+  $("#admin-add-product")?.addEventListener("click", () => {
+    ensureAdminDataLoaded();
+    const id = "item-" + Date.now();
+    adminState.products.push({ id, name:"New item", price:0, image:"", imageSrcset:"", imageWebp:"", alt:"", chip:"Crochet", chipClass:"chip", desc:"", tag:"", requestLabel:"Request this", buttonId:id });
+    saveAdminProducts(); renderAdminProducts();
+  });
+
+  $("#admin-add-portfolio")?.addEventListener("click", () => {
+    ensureAdminDataLoaded();
+    adminState.portfolio.unshift({ category:"crochet", full:"", fullWebp:"", caption:"", alt:"", label:"New photo", image:"", imageSrcset:"", imageWebp:"", wide:false, tall:false, art:false });
+    saveAdminPortfolio(); renderAdminPortfolio();
+  });
+
+  $("#admin-products-list")?.addEventListener("input", (e) => {
+    const card = e.target.closest("[data-admin-product]"); if (!card) return;
+    const idx = Number(card.dataset.adminProduct); const p = adminState.products?.[idx]; if (!p) return;
+    const key = e.target.dataset.ap; if (!key) return;
+    p[key] = key === "price" ? (Number(e.target.value)||0) : e.target.value;
+    if (key === "name" && !p.id) p.id = slugify(p.name);
+    if (key === "desc") p.descHtml = "";
+    saveAdminProducts();
+  });
+
+  $("#admin-products-list")?.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-admin-product]"); if (!card) return;
+    const idx = Number(card.dataset.adminProduct); if (!adminState.products?.[idx]) return;
+    if (e.target.closest("[data-ap-delete]")) { adminState.products.splice(idx,1); saveAdminProducts(); renderAdminProducts(); }
+    const move = e.target.closest("[data-ap-move]")?.dataset.apMove;
+    if (move) { const j = idx + Number(move); if (j<0||j>=adminState.products.length) return; const [it]=adminState.products.splice(idx,1); adminState.products.splice(j,0,it); saveAdminProducts(); renderAdminProducts(); }
+  });
+
+  $("#admin-products-list")?.addEventListener("change", async (e) => {
+    const input = e.target.closest("[data-ap-image]"); if (!input) return;
+    const card = e.target.closest("[data-admin-product]"); const idx = Number(card?.dataset.adminProduct); const p = adminState.products?.[idx]; if (!p || !input.files?.[0]) return;
+    p.image = await fileToDataUrl(input.files[0]); p.imageSrcset = ""; p.imageWebp = "";
+    saveAdminProducts(); renderAdminProducts();
+  });
+
+  $("#admin-portfolio-list")?.addEventListener("input", (e) => {
+    const card = e.target.closest("[data-admin-portfolio]"); if (!card) return;
+    const idx = Number(card.dataset.adminPortfolio); const p = adminState.portfolio?.[idx]; if (!p) return;
+    const key = e.target.dataset.ag; if (!key) return;
+    if (e.target.type === "checkbox") p[key] = e.target.checked; else p[key] = e.target.value;
+    saveAdminPortfolio();
+  });
+
+  $("#admin-portfolio-list")?.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-admin-portfolio]"); if (!card) return;
+    const idx = Number(card.dataset.adminPortfolio); if (!adminState.portfolio?.[idx]) return;
+    if (e.target.closest("[data-ag-delete]")) { adminState.portfolio.splice(idx,1); saveAdminPortfolio(); renderAdminPortfolio(); }
+    const move = e.target.closest("[data-ag-move]")?.dataset.agMove;
+    if (move) { const j = idx + Number(move); if (j<0||j>=adminState.portfolio.length) return; const [it]=adminState.portfolio.splice(idx,1); adminState.portfolio.splice(j,0,it); saveAdminPortfolio(); renderAdminPortfolio(); }
+  });
+
+  $("#admin-portfolio-list")?.addEventListener("change", async (e) => {
+    const input = e.target.closest("[data-ag-image]"); if (!input) return;
+    const card = e.target.closest("[data-admin-portfolio]"); const idx = Number(card?.dataset.adminPortfolio); const p = adminState.portfolio?.[idx]; if (!p || !input.files?.[0]) return;
+    const dataUrl = await fileToDataUrl(input.files[0], 1800, 0.86);
+    p.image = dataUrl; p.full = dataUrl; p.imageSrcset = ""; p.imageWebp = ""; p.fullWebp = "";
+    saveAdminPortfolio(); renderAdminPortfolio();
+  });
+}
+﻿// hook admin into boot
+document.addEventListener("DOMContentLoaded", () => {
+  // in case DOMContentLoaded already fired, this won't run; we also call directly below
+});
+function bootAdmin(){
+  loadAdminData();
+  bindAdmin();
+}
+bootAdmin();
