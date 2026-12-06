@@ -14,6 +14,11 @@ const CONFIG = {
   // receive requests directly. Leave blank to open an email draft instead.
   orderEndpoint: "",
 
+  // Optional: publish endpoint for admin "Save for everyone" (recommended).
+  // Deploy admin-publish-worker.js as a Cloudflare Worker and paste its URL here.
+  // When set, admins only need the admin password (no GitHub token on their device).
+  publishEndpoint: "",
+
   // Christina's Cash App $cashtag (without the $). Cash App is the only
   // payment method; this fills in the Pay with Cash App button and details.
   cashAppCashtag: "stinakiss10",
@@ -804,8 +809,8 @@ if (year) year.textContent = new Date().getFullYear();
    Admin
    - password: RedneckBoujjie6
    - content source: site-data.json (published = visible to everyone)
-   - "Save for everyone" publishes via GitHub API using a token
-     entered by admin (token stored only on this device)
+   - "Save for everyone" publishes via CONFIG.publishEndpoint (recommended)
+     or directly via GitHub API using a token on this device (fallback)
    ========================================================= */
 const ADMIN_PASS = "RedneckBoujjie6";
 const ADMIN_KEY = "rb_admin_v1";
@@ -1011,6 +1016,9 @@ function syncAdminUI(){
   if (portSec) portSec.hidden = !hasGallery;
   if (invSec) invSec.hidden = false;
   const token = $("#admin-gh-token"); if (token && !token.value) token.value = getAdminToken();
+  const tokenBox = document.querySelector(".admin-token");
+  const endpointSet = !!(CONFIG.publishEndpoint || "").trim();
+  if (tokenBox) tokenBox.style.display = endpointSet ? "none" : "";
   if (authed) {
     ensureAdminDataLoaded();
     if (hasProducts) renderAdminProducts();
@@ -1054,11 +1062,11 @@ async function externalizeImages(list, token, labelPrefix){
 
 async function publishSiteData(){
   ensureAdminDataLoaded();
+  const endpoint = (CONFIG.publishEndpoint || "").trim();
   const token = getAdminToken();
-  if (!token) {
-    adminStatus("Add a GitHub token in Publish settings first (one time on this device).", "error");
+  if (!endpoint && !token) {
+    adminStatus("Publishing is not set up on this site yet. (Owner: add a publishEndpoint, or use a GitHub token in Publish settings.)", "error");
     const det = document.querySelector(".admin-token"); if (det) det.open = true;
-    $("#admin-gh-token")?.focus();
     return;
   }
   const btn = $("#admin-publish");
@@ -1069,15 +1077,23 @@ async function publishSiteData(){
     const api = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + GH_PATH;
 
     // Load latest published data so we don't wipe a section edited on another page.
-    const getRes = await fetch(api + "?ref=" + encodeURIComponent(GH_BRANCH), { headers });
     let sha = adminState.sha;
     let latest = null;
-    if (getRes.ok) {
-      const cur = await getRes.json();
-      sha = cur.sha || sha;
-      if (cur.content) {
-        try { latest = JSON.parse(decodeURIComponent(escape(atob(String(cur.content).replace(/\n/g,""))))); } catch {}
+    if (!endpoint) {
+      const getRes = await fetch(api + "?ref=" + encodeURIComponent(GH_BRANCH), { headers });
+      if (getRes.ok) {
+        const cur = await getRes.json();
+        sha = cur.sha || sha;
+        if (cur.content) {
+          try { latest = JSON.parse(decodeURIComponent(escape(atob(String(cur.content).replace(/\n/g,""))))); } catch {}
+        }
       }
+    } else {
+      // fetch current published file (public) for merge safety
+      try {
+        const res = await fetch(SITE_DATA_URL + "?v=" + Date.now(), { cache: "no-store" });
+        if (res.ok) latest = await res.json();
+      } catch {}
     }
 
     const products = Array.isArray(adminState.products) ? adminState.products : (latest?.products || (document.querySelector('#product-grid') ? getDefaultProducts() : null));
@@ -1088,21 +1104,41 @@ async function publishSiteData(){
     }
 
     // Upload any new data-URL photos as real files so site-data.json stays small.
-    await externalizeImages(products, token, "product photo");
-    await externalizeImages(portfolio, token, "portfolio photo");
-    await externalizeImages(inventory, token, "inventory photo");
+    const password = sessionStorage.getItem(ADMIN_KEY + "_pw") || "";
+    if (endpoint) {
+      if (!password) throw new Error("Please sign in again, then try saving.");
+      await externalizeImagesViaEndpoint(products, password, "product photo");
+      await externalizeImagesViaEndpoint(portfolio, password, "portfolio photo");
+      await externalizeImagesViaEndpoint(inventory, password, "inventory photo");
+    } else {
+      await externalizeImages(products, token, "product photo");
+      await externalizeImages(portfolio, token, "portfolio photo");
+      await externalizeImages(inventory, token, "inventory photo");
+    }
 
     const payload = { version:1, updatedAt:new Date().toISOString(), products, portfolio, inventory };
-    const content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2) + "\n")));
-    const body = { message: "Update site content", content, branch: GH_BRANCH };
-    if (sha) body.sha = sha;
-    const putRes = await fetch(api, { method:"PUT", headers, body: JSON.stringify(body) });
-    const out = await putRes.json().catch(()=> ({}));
-    if (!putRes.ok) {
-      const msg = out && out.message ? out.message : ("Publish failed (" + putRes.status + ")");
-      throw new Error(msg);
+
+    if (endpoint) {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "publish", password, data: payload })
+      });
+      const out = await res.json().catch(()=> ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || ("Publish failed (" + res.status + ")"));
+    } else {
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2) + "\n")));
+      const body = { message: "Update site content", content, branch: GH_BRANCH };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(api, { method:"PUT", headers, body: JSON.stringify(body) });
+      const out = await putRes.json().catch(()=> ({}));
+      if (!putRes.ok) {
+        const msg = out && out.message ? out.message : ("Publish failed (" + putRes.status + ")");
+        throw new Error(msg);
+      }
+      adminState.sha = out.content?.sha || sha;
     }
-    adminState.sha = out.content?.sha || sha;
+
     adminStatus("Saved! Live site will update for everyone in a minute or two.", "ok");
     showToast("Saved for everyone");
   } catch (e) {
@@ -1120,6 +1156,39 @@ function ensureAdminDataLoaded(){
 function saveAdminProducts(){ if (adminState.products) { renderProductsFromData(adminState.products); renderOrder(); } }
 function saveAdminPortfolio(){ if (adminState.portfolio) { renderPortfolioFromData(adminState.portfolio); } }
 function saveAdminInventory(){ /* draft in memory until publish */ }
+
+async function dataUrlToBlob(dataUrl){
+  const res = await fetch(dataUrl);
+  return await res.blob();
+}
+async function uploadAssetViaEndpoint(dataUrl, nameHint, password){
+  const endpoint = (CONFIG.publishEndpoint || "").trim();
+  if (!endpoint) throw new Error("No publish endpoint configured.");
+  const blob = await dataUrlToBlob(dataUrl);
+  const ext = (blob.type.includes("png") ? "png" : (blob.type.includes("webp") ? "webp" : "jpg"));
+  const safe = slugify(nameHint || "image").slice(0, 40) || "image";
+  const name = Date.now() + "-" + Math.random().toString(36).slice(2,8) + "-" + safe + "." + ext;
+  const form = new FormData();
+  form.append("action", "upload");
+  form.append("password", password);
+  form.append("name", name);
+  form.append("file", blob, name);
+  const res = await fetch(endpoint, { method: "POST", body: form });
+  const out = await res.json().catch(()=> ({}));
+  if (!res.ok || !out.ok) throw new Error(out.error || ("Upload failed (" + res.status + ")"));
+  return out.path;
+}
+async function externalizeImagesViaEndpoint(list, password, labelPrefix){
+  for (const item of list) {
+    for (const key of ["image","full"]) {
+      const v = item[key];
+      if (typeof v === "string" && v.startsWith("data:image/")) {
+        adminStatus("Uploading " + (labelPrefix||"image") + "...", "");
+        item[key] = await uploadAssetViaEndpoint(v, item.name || item.label || "image", password);
+      }
+    }
+  }
+}
 
 function renderAdminProducts(){
   const wrap = $("#admin-products-list"); if (!wrap) return;
@@ -1226,6 +1295,7 @@ function bindAdmin(){
     if (pw === ADMIN_PASS) {
       adminState.authed = true;
       sessionStorage.setItem("rb_admin_authed","1");
+      sessionStorage.setItem(ADMIN_KEY + "_pw", pw);
       if (err) { err.hidden = true; err.textContent = ""; }
       syncAdminUI();
       showToast("Admin signed in");
@@ -1234,7 +1304,7 @@ function bindAdmin(){
     }
   });
 
-  $("#admin-logout")?.addEventListener("click", () => { adminState.authed = false; sessionStorage.removeItem("rb_admin_authed"); syncAdminUI(); adminStatus(""); });
+  $("#admin-logout")?.addEventListener("click", () => { adminState.authed = false; sessionStorage.removeItem("rb_admin_authed"); sessionStorage.removeItem(ADMIN_KEY + "_pw"); syncAdminUI(); adminStatus(""); });
   $("#admin-reset")?.addEventListener("click", async () => {
     if (!confirm("Reload the published site content? Unsaved draft edits on this page will be replaced.")) return;
     adminState.loaded = false; adminState.products = null; adminState.portfolio = null; adminState.sha = null;

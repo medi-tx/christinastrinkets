@@ -14,13 +14,14 @@ npx serve .
 
 Then visit the URL it prints.
 
-## Admin (edit products/portfolio)
+## Admin (edit products/portfolio/inventory)
 
-There is a hidden admin sign-in on the site (tiny dot in the footer). Password: `RedneckBoujjie6`.
+There is a hidden admin sign-in on the site (click the **mushroom icon** in the footer). Password: `RedneckBoujjie6`.
 
-- The live content is stored in `site-data.json` (products + portfolio). Everyone sees this file.
+- The live content is stored in `site-data.json` (products, portfolio, inventory). Everyone sees the published site content from this file.
 - In admin, edits are drafts until you click **Save for everyone**.
-- **Save for everyone** publishes `site-data.json` to GitHub (so the live GitHub Pages site updates for all visitors). It needs a GitHub token with write access to this repo, entered once in **Publish settings** (stored only on that device/browser).
+- **Best setup (no token on her phone):** deploy `admin-publish-worker.js` as a Cloudflare Worker, set the worker secrets (`GITHUB_TOKEN`, `ADMIN_PASSWORD`), then set `publishEndpoint` in `app.js` to the worker URL. After that, admin only needs the password to publish.
+- **Fallback (no server):** if `publishEndpoint` is blank, admin can still publish by pasting a GitHub token in **Publish settings** (stored only on that device/browser).
 - You can also **Export backup** / **Import** JSON.
 
 If you prefer, you can also edit `site-data.json` directly in the repo.
