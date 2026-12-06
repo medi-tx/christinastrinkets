@@ -1262,13 +1262,14 @@ function renderAdminInventory(){
     const qty = inventoryQty(p);
     const total = qty * makes;
     const name = p.name || "Item";
-    return `<div class="admin-mini"><strong>${escapeHtml(name)}:</strong> ${qty} on hand × ${makes} = <strong>${total}</strong> available</div>`;
+    const itemType = p.itemType || "items";
+    return `<div class="admin-mini"><strong>${escapeHtml(name)}:</strong> ${qty} on hand × ${makes} = <strong>${total}</strong> ${escapeHtml(itemType)}</div>`;
   }).join("");
 
   wrap.innerHTML = `
     <div class="admin-card" style="background:#fffdf8">
       <div class="admin-section__head" style="margin-bottom:8px;"><h3 style="font-size:18px;margin:0;">Auto count</h3></div>
-      <p class="admin-note" style="margin-bottom:8px;">Example: 1 towel rag on hand and "makes 2" = 2 crocheted dish rags available.</p>
+      <p class="admin-note" style="margin-bottom:8px;">Example: Name "Towel rag", item type "Crocheted dish rags", on hand 1, makes 2 = 2 available.</p>
       <div id="admin-inventory-summary">${summary || '<p class="admin-note" style="margin:0;">Add inventory items below to see totals.</p>'}</div>
     </div>
   ` + (list.map((p, idx) => `
@@ -1276,7 +1277,8 @@ function renderAdminInventory(){
       <div class="admin-card__grid">
         <img class="admin-thumb" src="${escapeHtml(p.image || "")}" alt="">
         <div class="admin-fields">
-          <div class="field"><label>Item</label><input data-ai="name" value="${escapeHtml(p.name||"")}"></div>
+          <div class="field"><label>Name</label><input data-ai="name" value="${escapeHtml(p.name||"")}"></div>
+          <div class="field"><label>Item type (what it makes)</label><input data-ai="itemType" value="${escapeHtml(p.itemType||"")}" placeholder="Crocheted dish rags"></div>
           <div class="field"><label>On hand (number)</label><input data-ai="qty" type="number" min="0" step="1" value="${escapeHtml(String(p.qty ?? 0))}"></div>
           <div class="field"><label>Makes how many?</label><input data-ai="makes" type="number" min="1" step="1" value="${escapeHtml(String(p.makes ?? 1))}"></div>
           <div class="field"><label>Available total (auto)</label><input value="${escapeHtml(String(inventoryTotal(p)))}" readonly></div>
@@ -1385,7 +1387,7 @@ function bindAdmin(){
 
   $("#admin-add-inventory")?.addEventListener("click", () => {
     ensureAdminDataLoaded();
-    adminState.inventory.unshift({ name:"Towel rag", qty:1, makes:2, notes:"1 rag = 2 crocheted dish rags", image:"" });
+    adminState.inventory.unshift({ name:"Towel rag", itemType:"Crocheted dish rags", qty:1, makes:2, notes:"1 rag = 2 crocheted dish rags", image:"" });
     renderAdminInventory();
   });
 
@@ -1458,7 +1460,8 @@ function bindAdmin(){
         const makes = inventoryMakes(it);
         const qty = inventoryQty(it);
         const total = qty * makes;
-        return `<div class="admin-mini"><strong>${escapeHtml(it.name || "Item")}:</strong> ${qty} on hand × ${makes} = <strong>${total}</strong> available</div>`;
+        const itemType = it.itemType || "items";
+        return `<div class="admin-mini"><strong>${escapeHtml(it.name || "Item")}:</strong> ${qty} on hand × ${makes} = <strong>${total}</strong> ${escapeHtml(itemType)}</div>`;
       }).join("") || '<p class="admin-note" style="margin:0;">Add inventory items below to see totals.</p>';
     }
   });
