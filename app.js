@@ -814,7 +814,7 @@ const GH_OWNER = "medi-tx";
 const GH_REPO = "christinastrinkets";
 const GH_BRANCH = "main";
 const GH_PATH = "site-data.json";
-const adminState = { authed: sessionStorage.getItem("rb_admin_authed")==="1", products: null, portfolio: null, sha: null, loaded: false };
+const adminState = { authed: sessionStorage.getItem("rb_admin_authed")==="1", products: null, portfolio: null, inventory: null, sha: null, loaded: false };
 
 function readJSON(key, fallback){ try { const v = JSON.parse(localStorage.getItem(key)||""); return v ?? fallback; } catch { return fallback; } }
 function writeJSON(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
@@ -959,6 +959,7 @@ async function loadSiteData(){
     const data = await res.json();
     adminState.products = Array.isArray(data.products) ? data.products : null;
     adminState.portfolio = Array.isArray(data.portfolio) ? data.portfolio : null;
+    adminState.inventory = Array.isArray(data.inventory) ? data.inventory : [];
     adminState.loaded = true;
     if (adminState.products && $("#product-grid")) { renderProductsFromData(adminState.products); renderOrder(); }
     if (adminState.portfolio && $("#gallery")) { renderPortfolioFromData(adminState.portfolio); }
@@ -1003,15 +1004,18 @@ function syncAdminUI(){
   if (panel) panel.hidden = !authed;
   const prodSec = $("#admin-products-section");
   const portSec = $("#admin-portfolio-section");
+  const invSec = $("#admin-inventory-section");
   const hasProducts = !!document.querySelector("#product-grid");
   const hasGallery = !!document.querySelector("#gallery");
   if (prodSec) prodSec.hidden = !hasProducts;
   if (portSec) portSec.hidden = !hasGallery;
+  if (invSec) invSec.hidden = false;
   const token = $("#admin-gh-token"); if (token && !token.value) token.value = getAdminToken();
   if (authed) {
     ensureAdminDataLoaded();
     if (hasProducts) renderAdminProducts();
     if (hasGallery) renderAdminPortfolio();
+    renderAdminInventory();
   }
 }
 
@@ -1078,6 +1082,7 @@ async function publishSiteData(){
 
     const products = Array.isArray(adminState.products) ? adminState.products : (latest?.products || (document.querySelector('#product-grid') ? getDefaultProducts() : null));
     const portfolio = Array.isArray(adminState.portfolio) ? adminState.portfolio : (latest?.portfolio || (document.querySelector('#gallery') ? getDefaultPortfolio() : null));
+    const inventory = Array.isArray(adminState.inventory) ? adminState.inventory : (Array.isArray(latest?.inventory) ? latest.inventory : []);
     if (!Array.isArray(products) || !Array.isArray(portfolio)) {
       throw new Error("Open the home page and portfolio page once so content can load, then try again.");
     }
@@ -1085,8 +1090,9 @@ async function publishSiteData(){
     // Upload any new data-URL photos as real files so site-data.json stays small.
     await externalizeImages(products, token, "product photo");
     await externalizeImages(portfolio, token, "portfolio photo");
+    await externalizeImages(inventory, token, "inventory photo");
 
-    const payload = { version:1, updatedAt:new Date().toISOString(), products, portfolio };
+    const payload = { version:1, updatedAt:new Date().toISOString(), products, portfolio, inventory };
     const content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2) + "\n")));
     const body = { message: "Update site content", content, branch: GH_BRANCH };
     if (sha) body.sha = sha;
@@ -1108,10 +1114,12 @@ async function publishSiteData(){
 function ensureAdminDataLoaded(){
   if ($("#product-grid") && !adminState.products) adminState.products = getDefaultProducts();
   if ($("#gallery") && !adminState.portfolio) adminState.portfolio = getDefaultPortfolio();
+  if (!Array.isArray(adminState.inventory)) adminState.inventory = [];
 }
 
 function saveAdminProducts(){ if (adminState.products) { renderProductsFromData(adminState.products); renderOrder(); } }
 function saveAdminPortfolio(){ if (adminState.portfolio) { renderPortfolioFromData(adminState.portfolio); } }
+function saveAdminInventory(){ /* draft in memory until publish */ }
 
 function renderAdminProducts(){
   const wrap = $("#admin-products-list"); if (!wrap) return;
@@ -1160,6 +1168,28 @@ function renderAdminPortfolio(){
         <button class="btn btn--ghost btn--sm" data-ag-delete type="button">Remove</button>
       </div>
     </div>`).join("") || `<p class="admin-note">No portfolio photos yet.</p>`;
+}
+
+function renderAdminInventory(){
+  const wrap = $("#admin-inventory-list"); if (!wrap) return;
+  const list = adminState.inventory || [];
+  wrap.innerHTML = list.map((p, idx) => `
+    <div class="admin-card" data-admin-inventory="${idx}">
+      <div class="admin-card__grid">
+        <img class="admin-thumb" src="${escapeHtml(p.image || "")}" alt="">
+        <div class="admin-fields">
+          <div class="field"><label>Item</label><input data-ai="name" value="${escapeHtml(p.name||"")}"></div>
+          <div class="field"><label>Qty / status</label><input data-ai="qty" value="${escapeHtml(p.qty||"")}"></div>
+          <div class="field field--full"><label>Notes</label><textarea data-ai="notes" rows="2">${escapeHtml(p.notes||"")}</textarea></div>
+          <div class="field field--full"><label>Photo (upload)</label><input data-ai-image type="file" accept="image/*"><div class="admin-mini">${escapeHtml((p.image||"").slice(0,80))}</div></div>
+        </div>
+      </div>
+      <div class="admin-card__row">
+        <button class="btn btn--ghost btn--sm" data-ai-move="-1" type="button">Up</button>
+        <button class="btn btn--ghost btn--sm" data-ai-move="1" type="button">Down</button>
+        <button class="btn btn--ghost btn--sm" data-ai-delete type="button">Remove</button>
+      </div>
+    </div>`).join("") || `<p class="admin-note">No inventory items yet.</p>`;
 }
 
 async function fileToDataUrl(file, maxDim=1600, quality=0.86){
@@ -1215,7 +1245,7 @@ function bindAdmin(){
 
   $("#admin-export")?.addEventListener("click", () => {
     ensureAdminDataLoaded();
-    const payload = { version:1, exportedAt:new Date().toISOString(), products: adminState.products||[], portfolio: adminState.portfolio||[] };
+    const payload = { version:1, exportedAt:new Date().toISOString(), products: adminState.products||[], portfolio: adminState.portfolio||[], inventory: adminState.inventory||[] };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -1231,6 +1261,7 @@ function bindAdmin(){
       const data = JSON.parse(text);
       if (Array.isArray(data.products)) { adminState.products = data.products; saveAdminProducts(); }
       if (Array.isArray(data.portfolio)) { adminState.portfolio = data.portfolio; saveAdminPortfolio(); }
+      if (Array.isArray(data.inventory)) { adminState.inventory = data.inventory; renderAdminInventory(); }
       syncAdminUI();
       adminStatus("Imported. Click \"Save for everyone\" to publish.", "ok");
       showToast("Import loaded (not published yet)");
@@ -1249,6 +1280,12 @@ function bindAdmin(){
     ensureAdminDataLoaded();
     adminState.portfolio.unshift({ category:"crochet", full:"", fullWebp:"", caption:"", alt:"", label:"New photo", image:"", imageSrcset:"", imageWebp:"", wide:false, tall:false, art:false });
     saveAdminPortfolio(); renderAdminPortfolio();
+  });
+
+  $("#admin-add-inventory")?.addEventListener("click", () => {
+    ensureAdminDataLoaded();
+    adminState.inventory.unshift({ name:"New inventory item", qty:"1", notes:"", image:"" });
+    renderAdminInventory();
   });
 
   $("#admin-publish")?.addEventListener("click", publishSiteData);
@@ -1303,6 +1340,29 @@ function bindAdmin(){
     saveAdminPortfolio(); renderAdminPortfolio();
   });
 }
+
+  $("#admin-inventory-list")?.addEventListener("input", (e) => {
+    const card = e.target.closest("[data-admin-inventory]"); if (!card) return;
+    const idx = Number(card.dataset.adminInventory); const p = adminState.inventory?.[idx]; if (!p) return;
+    const key = e.target.dataset.ai; if (!key) return;
+    p[key] = e.target.value;
+    saveAdminInventory();
+  });
+
+  $("#admin-inventory-list")?.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-admin-inventory]"); if (!card) return;
+    const idx = Number(card.dataset.adminInventory); if (!adminState.inventory?.[idx]) return;
+    if (e.target.closest("[data-ai-delete]")) { adminState.inventory.splice(idx,1); renderAdminInventory(); }
+    const move = e.target.closest("[data-ai-move]")?.dataset.aiMove;
+    if (move) { const j = idx + Number(move); if (j<0||j>=adminState.inventory.length) return; const [it]=adminState.inventory.splice(idx,1); adminState.inventory.splice(j,0,it); renderAdminInventory(); }
+  });
+
+  $("#admin-inventory-list")?.addEventListener("change", async (e) => {
+    const input = e.target.closest("[data-ai-image]"); if (!input) return;
+    const card = e.target.closest("[data-admin-inventory]"); const idx = Number(card?.dataset.adminInventory); const p = adminState.inventory?.[idx]; if (!p || !input.files?.[0]) return;
+    p.image = await fileToDataUrl(input.files[0], 1600, 0.86);
+    renderAdminInventory();
+  });
 ﻿// hook admin into boot
 document.addEventListener("DOMContentLoaded", () => {
   // in case DOMContentLoaded already fired, this won't run; we also call directly below
