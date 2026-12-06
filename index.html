@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,50,1&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/photo-0711-800.webp" imagesrcset="assets/photo-0711-400.webp 400w, assets/photo-0711-800.webp 800w, assets/photo-0711-1086.webp 1086w" imagesizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=0daa0938">
+  <link rel="stylesheet" href="styles.css?v=c8f64cb6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -635,10 +635,10 @@
   <footer class="site-footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a class="brand brand--footer" href="#top">
-          <span class="brand__mark"><svg><use href="#i-mushroom"/></svg></span>
-          <span class="brand__name" data-config="siteName">RedneckBoujjie</span>
-        </a>
+        <div class="brand brand--footer">
+          <button class="brand__mark brand__mark--admin" id="admin-link" type="button" aria-label="Admin sign in" title="Admin"><svg><use href="#i-mushroom"/></svg></button>
+          <a class="brand__name" href="#top" data-config="siteName">RedneckBoujjie</a>
+        </div>
         <p>Cozy crochet, hand-painted pieces and little handmade treasures from a Christian-owned small business. Made slowly, with love and a lot of yarn.</p>
       </div>
       <div class="footer__links">
@@ -660,7 +660,7 @@
       </div>
     </div>
     <div class="container footer__bottom">
-      <p>&copy; <span id="year">2026</span> <span data-config="siteName">RedneckBoujjie</span>. Handmade with care. <button class="admin-link" id="admin-link" type="button" aria-label="Admin sign in">&middot;</button></p>
+      <p>&copy; <span id="year">2026</span> <span data-config="siteName">RedneckBoujjie</span>. Handmade with care.</p>
       <a href="#top">Back to top <svg><use href="#i-arrow"/></svg></a>
     </div>
   </footer>
@@ -750,9 +750,14 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=eac9db2c"></script>
+  <script src="app.js?v=7b7ebf51"></script>
 </body>
 </html>
+
+
+
+
+
 
 
 
