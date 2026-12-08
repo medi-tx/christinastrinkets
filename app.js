@@ -819,7 +819,8 @@ const GH_OWNER = "medi-tx";
 const GH_REPO = "christinastrinkets";
 const GH_BRANCH = "main";
 const GH_PATH = "site-data.json";
-const adminState = { authed: sessionStorage.getItem("rb_admin_authed")==="1", products: null, portfolio: null, inventory: null, sha: null, loaded: false, draftDirty: false };
+const adminState = { authed: false, products: null, portfolio: null, inventory: null, sha: null, loaded: false, draftDirty: false };
+try { sessionStorage.removeItem("rb_admin_authed"); sessionStorage.removeItem(ADMIN_KEY + "_pw"); } catch {}
 
 function readJSON(key, fallback){ try { const v = JSON.parse(localStorage.getItem(key)||""); return v ?? fallback; } catch { return fallback; } }
 function writeJSON(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
