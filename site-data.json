@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T20:13:26.770Z",
+  "updatedAt": "2026-12-08T02:00:37.850Z",
   "products": [
     {
       "id": "christmas-dish-towel",
@@ -320,10 +320,18 @@
   "inventory": [
     {
       "name": "Towel rag",
+      "itemType": "Crocheted dish rags",
       "qty": 1,
       "makes": 2,
       "notes": "1 rag = 2 crocheted dish rags",
-      "image": "",
+      "image": ""
+    },
+    {
+      "name": "Coffee",
+      "qty": 2,
+      "makes": 2,
+      "notes": "1 rag = 2 crocheted dish rags",
+      "image": "assets/uploads/1796695236041-xrwxg9-coffee.jpg",
       "itemType": "Crocheted dish rags"
     }
   ]
