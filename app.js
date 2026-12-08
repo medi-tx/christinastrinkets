@@ -1,5 +1,5 @@
 /* =========================================================
-   Site configuration — change these once and the whole site
+   Site configuration - change these once and the whole site
    (name, links, email) updates. See README.md for details.
    ========================================================= */
 const CONFIG = {
@@ -42,7 +42,7 @@ function applyConfig() {
   });
 
   if (!document.body.classList.contains("portfolio-page")) {
-    document.title = `${CONFIG.siteName} — Crochet, Art & Cozy Little Things`;
+    document.title = `${CONFIG.siteName}  -  Crochet, Art & Cozy Little Things`;
   }
   renderCashAppOption();
 }
@@ -239,7 +239,7 @@ function renderSummary() {
       <img src="${product.image}" alt="">
       <div class="order-item__info">
         <div class="order-item__name">${product.name}</div>
-        <div class="order-item__price">${product.price ? `${qty} × ${money.format(product.price)}` : `Qty ${qty} · price on request`}</div>
+        <div class="order-item__price">${product.price ? `${qty} x ${money.format(product.price)}` : `Qty ${qty} - price on request`}</div>
       </div>`;
     container.append(row);
   });
@@ -259,7 +259,7 @@ function renderDrawer() {
   if (!entries.length) {
     container.innerHTML = `
       <p>Your list is empty. Tap the <strong>+</strong> on anything in the collection,
-      or just describe your idea in the order form — that works beautifully too.</p>`;
+      or just describe your idea in the order form  -  that works beautifully too.</p>`;
     if (drawerTotal) drawerTotal.textContent = money.format(0);
     return;
   }
@@ -272,7 +272,7 @@ function renderDrawer() {
       <img src="${product.image}" alt="">
       <div class="order-item__info">
         <div class="order-item__name">${product.name}</div>
-        <div class="order-item__price">${product.price ? `${money.format(product.price)} each` : "Made to order · price on request"}</div>
+        <div class="order-item__price">${product.price ? `${money.format(product.price)} each` : "Made to order - price on request"}</div>
         <div class="order-item__row">
           <span class="qty">
             <button type="button" data-step="-1" data-id="${product.id}" aria-label="Decrease ${product.name} quantity">${icon("minus")}</button>
@@ -304,7 +304,7 @@ function renderOrder() {
   if (bagButton) {
     bagButton.setAttribute(
       "aria-label",
-      count ? `My order — ${count} ${count === 1 ? "item" : "items"}, view your order list` : "My order — view your order list"
+      count ? `My order  -  ${count} ${count === 1 ? "item" : "items"}, view your order list` : "My order  -  view your order list"
     );
   }
 }
@@ -562,17 +562,17 @@ function validateForm() {
 
 function itemLines() {
   const entries = orderEntries();
-  if (!entries.length) return ["(No specific pieces selected — see notes)"];
+  if (!entries.length) return ["(No specific pieces selected  -  see notes)"];
   return entries.map(({ product, qty }) =>
     product.price
-      ? `- ${qty} × ${product.name} (${money.format(product.price)} each) = ${money.format(product.price * qty)}`
-      : `- ${qty} × ${product.name} (price on request)`
+      ? `- ${qty} x ${product.name} (${money.format(product.price)} each) = ${money.format(product.price * qty)}`
+      : `- ${qty} x ${product.name} (price on request)`
   );
 }
 
 function buildDetails() {
   const lines = [
-    `ORDER REQUEST — ${CONFIG.siteName}`,
+    `ORDER REQUEST  -  ${CONFIG.siteName}`,
     "",
     `Name: ${$("#name").value.trim() || "(not provided)"}`,
     `Email: ${$("#email").value.trim() || "(not provided)"}`,
@@ -627,14 +627,14 @@ form?.addEventListener("submit", async (event) => {
   statusBox.hidden = true;
   if (submitButton) {
     submitButton.disabled = true;
-    $("span", submitButton).textContent = "Sending…";
+    $("span", submitButton).textContent = "Sending...";
   }
 
   if (!CONFIG.orderEndpoint) {
-    const subject = encodeURIComponent(`Order request — ${CONFIG.siteName}`);
+    const subject = encodeURIComponent(`Order request  -  ${CONFIG.siteName}`);
     window.location.href = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${encodeURIComponent(details)}`;
     setStatus(
-      `Your email app should open with the request ready to send. If nothing happens, email ${CONFIG.contactEmail} directly or use “Copy details instead”.`,
+      `Your email app should open with the request ready to send. If nothing happens, email ${CONFIG.contactEmail} directly or use "Copy details instead".`,
       "success"
     );
     if (submitButton) {
@@ -652,7 +652,7 @@ form?.addEventListener("submit", async (event) => {
     });
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);
 
-    setStatus("Thank you! Your request has been sent — I'll be in touch soon to confirm the details.", "success");
+    setStatus("Thank you! Your request has been sent  -  I'll be in touch soon to confirm the details.", "success");
     form.reset();
     clearErrors();
     order.clear();
@@ -660,7 +660,7 @@ form?.addEventListener("submit", async (event) => {
     form.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (error) {
     setStatus(
-      `Hmm, that didn't send. Please email ${CONFIG.contactEmail} with your details, or use “Copy details instead”.`,
+      `Hmm, that didn't send. Please email ${CONFIG.contactEmail} with your details, or use "Copy details instead".`,
       "error"
     );
     console.error(error);
@@ -674,7 +674,7 @@ form?.addEventListener("submit", async (event) => {
 
 $("#copy-order")?.addEventListener("click", async () => {
   await copyText(buildDetails());
-  showToast("Order details copied — paste them into an email or message");
+  showToast("Order details copied  -  paste them into an email or message");
 });
 
 $("#copy-cashtag")?.addEventListener("click", async () => {
@@ -738,7 +738,7 @@ function prepareTestimonial() {
   }
 
   return [
-    `KIND WORDS — ${CONFIG.siteName}`,
+    `KIND WORDS  -  ${CONFIG.siteName}`,
     "",
     `Shared by: ${nameInput?.value.trim() || "(not provided)"}`,
     `Piece / order: ${$("#testimonial-piece")?.value.trim() || "(not specified)"}`,
@@ -759,7 +759,7 @@ testimonialForm?.addEventListener("submit", (event) => {
   const subject = encodeURIComponent(`Kind words for ${CONFIG.siteName}`);
   window.location.href = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${encodeURIComponent(details)}`;
   setTestimonialStatus(
-    `Your email app should open with your note ready to send. If nothing happens, email ${CONFIG.contactEmail} directly or use “Copy note instead”.`,
+    `Your email app should open with your note ready to send. If nothing happens, email ${CONFIG.contactEmail} directly or use "Copy note instead".`,
     "success"
   );
 });
@@ -768,7 +768,7 @@ $("#copy-testimonial")?.addEventListener("click", async () => {
   const details = prepareTestimonial();
   if (!details) return;
   await copyText(details);
-  showToast("Kind words copied — paste them into an email or message");
+  showToast("Kind words copied  -  paste them into an email or message");
 });
 
 /* ---------------------------------------------------------
@@ -1304,7 +1304,7 @@ function renderAdminInventory(){
     const total = qty * makes;
     const name = p.name || "Item";
     const itemType = p.itemType || "items";
-    return `<div class="admin-mini"><strong>${escapeHtml(name)}:</strong> ${qty} on hand × ${makes} = <strong>${total}</strong> ${escapeHtml(itemType)}</div>`;
+    return `<div class="admin-mini"><strong>${escapeHtml(name)}:</strong> ${qty} on hand x ${makes} = <strong>${total}</strong> ${escapeHtml(itemType)}</div>`;
   }).join("");
 
   wrap.innerHTML = `
@@ -1502,7 +1502,7 @@ function bindAdmin(){
         const qty = inventoryQty(it);
         const total = qty * makes;
         const itemType = it.itemType || "items";
-        return `<div class="admin-mini"><strong>${escapeHtml(it.name || "Item")}:</strong> ${qty} on hand × ${makes} = <strong>${total}</strong> ${escapeHtml(itemType)}</div>`;
+        return `<div class="admin-mini"><strong>${escapeHtml(it.name || "Item")}:</strong> ${qty} on hand x ${makes} = <strong>${total}</strong> ${escapeHtml(itemType)}</div>`;
       }).join("") || '<p class="admin-note" style="margin:0;">Add inventory items below to see totals.</p>';
     }
   });
