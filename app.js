@@ -819,12 +819,34 @@ const GH_OWNER = "medi-tx";
 const GH_REPO = "christinastrinkets";
 const GH_BRANCH = "main";
 const GH_PATH = "site-data.json";
-const adminState = { authed: sessionStorage.getItem("rb_admin_authed")==="1", products: null, portfolio: null, inventory: null, sha: null, loaded: false };
+const adminState = { authed: sessionStorage.getItem("rb_admin_authed")==="1", products: null, portfolio: null, inventory: null, sha: null, loaded: false, draftDirty: false };
 
 function readJSON(key, fallback){ try { const v = JSON.parse(localStorage.getItem(key)||""); return v ?? fallback; } catch { return fallback; } }
 function writeJSON(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
 function getAdminToken(){ return localStorage.getItem(ADMIN_KEY + "_gh_token") || ""; }
 function setAdminToken(v){ if(v) localStorage.setItem(ADMIN_KEY + "_gh_token", v); else localStorage.removeItem(ADMIN_KEY + "_gh_token"); }
+const ADMIN_DRAFT_KEY = ADMIN_KEY + "_draft";
+function saveAdminDraft(){
+  try {
+    const draft = {
+      savedAt: new Date().toISOString(),
+      products: Array.isArray(adminState.products) ? adminState.products : null,
+      portfolio: Array.isArray(adminState.portfolio) ? adminState.portfolio : null,
+      inventory: Array.isArray(adminState.inventory) ? adminState.inventory : null,
+    };
+    localStorage.setItem(ADMIN_DRAFT_KEY, JSON.stringify(draft));
+    adminState.draftDirty = true;
+  } catch {}
+}
+function loadAdminDraft(){
+  try {
+    const raw = localStorage.getItem(ADMIN_DRAFT_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    return (d && typeof d === "object") ? d : null;
+  } catch { return null; }
+}
+function clearAdminDraft(){ try { localStorage.removeItem(ADMIN_DRAFT_KEY); } catch {} adminState.draftDirty = false; }
 
 function getDefaultProducts(){
   return $$(".product-card").map(card => {
@@ -958,72 +980,33 @@ function bindGalleryTiles(){
 
 async function loadSiteData(){
   if (adminState.loaded) return;
+  const draft = loadAdminDraft();
   try {
     const res = await fetch(SITE_DATA_URL + "?v=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("not found");
+    if (!res.ok) throw new Error("no site data");
     const data = await res.json();
     adminState.products = Array.isArray(data.products) ? data.products : null;
     adminState.portfolio = Array.isArray(data.portfolio) ? data.portfolio : null;
     adminState.inventory = Array.isArray(data.inventory) ? data.inventory : [];
+    if (draft && typeof draft === "object") {
+      if (Array.isArray(draft.products)) adminState.products = draft.products;
+      if (Array.isArray(draft.portfolio)) adminState.portfolio = draft.portfolio;
+      if (Array.isArray(draft.inventory)) adminState.inventory = draft.inventory;
+      adminState.draftDirty = true;
+    }
     adminState.loaded = true;
     if (adminState.products && $("#product-grid")) { renderProductsFromData(adminState.products); renderOrder(); }
     if (adminState.portfolio && $("#gallery")) { renderPortfolioFromData(adminState.portfolio); }
-  } catch (e) {
-    // fallback to built-in HTML content
+  } catch {
+    if (draft && typeof draft === "object") {
+      if (Array.isArray(draft.products)) adminState.products = draft.products;
+      if (Array.isArray(draft.portfolio)) adminState.portfolio = draft.portfolio;
+      if (Array.isArray(draft.inventory)) adminState.inventory = draft.inventory;
+      adminState.draftDirty = true;
+      if (adminState.products && $("#product-grid")) { renderProductsFromData(adminState.products); renderOrder(); }
+      if (adminState.portfolio && $("#gallery")) { renderPortfolioFromData(adminState.portfolio); }
+    }
     adminState.loaded = true;
-  }
-}
-
-function loadAdminData(){
-  // kept for compatibility; real loading is async in bootAdmin
-}
-﻿function openAdminModal(){
-  const modal = $("#admin-modal");
-  if (!modal) return;
-  modal.hidden = false;
-  modal.setAttribute("aria-hidden","false");
-  syncAdminUI();
-  updateBodyLock();
-  ($("#admin-password") || $("#admin-close"))?.focus();
-}
-function closeAdminModal(){
-  const modal = $("#admin-modal");
-  if (!modal) return;
-  modal.hidden = true;
-  modal.setAttribute("aria-hidden","true");
-  updateBodyLock();
-  const err = $("#admin-login-error"); if (err) { err.hidden = true; err.textContent = ""; }
-  const pw = $("#admin-password"); if (pw) pw.value = "";
-}
-function adminStatus(msg, type){
-  const el = $("#admin-status"); if(!el) return;
-  el.textContent = msg || "";
-  el.className = "admin-status" + (type ? " is-" + type : "");
-}
-
-function syncAdminUI(){
-  const authed = !!adminState.authed;
-  const login = $("#admin-login-form");
-  const panel = $("#admin-panel");
-  if (login) login.hidden = authed;
-  if (panel) panel.hidden = !authed;
-  const prodSec = $("#admin-products-section");
-  const portSec = $("#admin-portfolio-section");
-  const invSec = $("#admin-inventory-section");
-  const hasProducts = !!document.querySelector("#product-grid");
-  const hasGallery = !!document.querySelector("#gallery");
-  if (prodSec) prodSec.hidden = !hasProducts;
-  if (portSec) portSec.hidden = !hasGallery;
-  if (invSec) invSec.hidden = false;
-  const token = $("#admin-gh-token"); if (token && !token.value) token.value = getAdminToken();
-  const tokenBox = document.querySelector(".admin-token");
-  const endpointSet = !!(CONFIG.publishEndpoint || "").trim();
-  if (tokenBox) tokenBox.style.display = endpointSet ? "none" : "";
-  if (authed) {
-    ensureAdminDataLoaded();
-    if (hasProducts) renderAdminProducts();
-    if (hasGallery) renderAdminPortfolio();
-    renderAdminInventory();
   }
 }
 
@@ -1139,6 +1122,7 @@ async function publishSiteData(){
       adminState.sha = out.content?.sha || sha;
     }
 
+    clearAdminDraft();
     adminStatus("Saved! Live site will update for everyone in a minute or two.", "ok");
     showToast("Saved for everyone");
   } catch (e) {
@@ -1148,14 +1132,21 @@ async function publishSiteData(){
   }
 }
 function ensureAdminDataLoaded(){
+  const draft = loadAdminDraft();
+  if (draft && typeof draft === "object") {
+    if (Array.isArray(draft.products)) adminState.products = draft.products;
+    if (Array.isArray(draft.portfolio)) adminState.portfolio = draft.portfolio;
+    if (Array.isArray(draft.inventory)) adminState.inventory = draft.inventory;
+    if (Array.isArray(draft.products) || Array.isArray(draft.portfolio) || Array.isArray(draft.inventory)) adminState.draftDirty = true;
+  }
   if ($("#product-grid") && !adminState.products) adminState.products = getDefaultProducts();
   if ($("#gallery") && !adminState.portfolio) adminState.portfolio = getDefaultPortfolio();
   if (!Array.isArray(adminState.inventory)) adminState.inventory = [];
 }
 
-function saveAdminProducts(){ if (adminState.products) { renderProductsFromData(adminState.products); renderOrder(); } }
-function saveAdminPortfolio(){ if (adminState.portfolio) { renderPortfolioFromData(adminState.portfolio); } }
-function saveAdminInventory(){ /* draft in memory until publish */ }
+function saveAdminProducts(){ if (adminState.products) { renderProductsFromData(adminState.products); renderOrder(); saveAdminDraft(); } }
+function saveAdminPortfolio(){ if (adminState.portfolio) { renderPortfolioFromData(adminState.portfolio); saveAdminDraft(); } }
+function saveAdminInventory(){ saveAdminDraft(); }
 
 async function dataUrlToBlob(dataUrl){
   const res = await fetch(dataUrl);
@@ -1388,7 +1379,7 @@ function bindAdmin(){
   $("#admin-add-inventory")?.addEventListener("click", () => {
     ensureAdminDataLoaded();
     adminState.inventory.unshift({ name:"Towel rag", itemType:"Crocheted dish rags", qty:1, makes:2, notes:"1 rag = 2 crocheted dish rags", image:"" });
-    renderAdminInventory();
+    saveAdminInventory(); renderAdminInventory();
   });
 
   $("#admin-publish")?.addEventListener("click", publishSiteData);
@@ -1469,16 +1460,16 @@ function bindAdmin(){
   $("#admin-inventory-list")?.addEventListener("click", (e) => {
     const card = e.target.closest("[data-admin-inventory]"); if (!card) return;
     const idx = Number(card.dataset.adminInventory); if (!adminState.inventory?.[idx]) return;
-    if (e.target.closest("[data-ai-delete]")) { adminState.inventory.splice(idx,1); renderAdminInventory(); }
+    if (e.target.closest("[data-ai-delete]")) { adminState.inventory.splice(idx,1); saveAdminInventory(); renderAdminInventory(); }
     const move = e.target.closest("[data-ai-move]")?.dataset.aiMove;
-    if (move) { const j = idx + Number(move); if (j<0||j>=adminState.inventory.length) return; const [it]=adminState.inventory.splice(idx,1); adminState.inventory.splice(j,0,it); renderAdminInventory(); }
+    if (move) { const j = idx + Number(move); if (j<0||j>=adminState.inventory.length) return; const [it]=adminState.inventory.splice(idx,1); adminState.inventory.splice(j,0,it); saveAdminInventory(); renderAdminInventory(); }
   });
 
   $("#admin-inventory-list")?.addEventListener("change", async (e) => {
     const input = e.target.closest("[data-ai-image]"); if (!input) return;
     const card = e.target.closest("[data-admin-inventory]"); const idx = Number(card?.dataset.adminInventory); const p = adminState.inventory?.[idx]; if (!p || !input.files?.[0]) return;
     p.image = await fileToDataUrl(input.files[0], 1600, 0.86);
-    renderAdminInventory();
+    saveAdminInventory(); renderAdminInventory();
   });
 ﻿// hook admin into boot
 document.addEventListener("DOMContentLoaded", () => {
