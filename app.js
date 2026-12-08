@@ -978,6 +978,55 @@ function bindGalleryTiles(){
   });
 }
 
+
+function openAdminModal(){
+  const modal = $("#admin-modal");
+  if (!modal) return;
+  modal.hidden = false;
+  modal.setAttribute("aria-hidden","false");
+  syncAdminUI();
+  updateBodyLock();
+  ($("#admin-password") || $("#admin-close"))?.focus();
+}
+function closeAdminModal(){
+  const modal = $("#admin-modal");
+  if (!modal) return;
+  modal.hidden = true;
+  modal.setAttribute("aria-hidden","true");
+  updateBodyLock();
+  const err = $("#admin-login-error"); if (err) { err.hidden = true; err.textContent = ""; }
+  const pw = $("#admin-password"); if (pw) pw.value = "";
+}
+function adminStatus(msg, type){
+  const el = $("#admin-status"); if(!el) return;
+  el.textContent = msg || "";
+  el.className = "admin-status" + (type ? " is-" + type : "");
+}
+function syncAdminUI(){
+  const authed = !!adminState.authed;
+  const login = $("#admin-login-form");
+  const panel = $("#admin-panel");
+  if (login) login.hidden = authed;
+  if (panel) panel.hidden = !authed;
+  const prodSec = $("#admin-products-section");
+  const portSec = $("#admin-portfolio-section");
+  const invSec = $("#admin-inventory-section");
+  const hasProducts = !!document.querySelector("#product-grid");
+  const hasGallery = !!document.querySelector("#gallery");
+  if (prodSec) prodSec.hidden = !hasProducts;
+  if (portSec) portSec.hidden = !hasGallery;
+  if (invSec) invSec.hidden = false;
+  const token = $("#admin-gh-token"); if (token && !token.value) token.value = getAdminToken();
+  const tokenBox = document.querySelector(".admin-token");
+  const endpointSet = !!(CONFIG.publishEndpoint || "").trim();
+  if (tokenBox) tokenBox.style.display = endpointSet ? "none" : "";
+  if (authed) {
+    ensureAdminDataLoaded();
+    if (hasProducts) renderAdminProducts();
+    if (hasGallery) renderAdminPortfolio();
+    renderAdminInventory();
+  }
+}
 async function loadSiteData(){
   if (adminState.loaded) return;
   const draft = loadAdminDraft();
