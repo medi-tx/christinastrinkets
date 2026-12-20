@@ -878,8 +878,8 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
   line-height: 1.55;
   color: var(--olive-900);
 }
-.testimonial-card__quote::before { content: """; color: var(--coral); }
-.testimonial-card__quote::after { content: """; color: var(--coral); }
+.testimonial-card__quote::before { content: "\201C"; color: var(--coral); }
+.testimonial-card__quote::after { content: "\201D"; color: var(--coral); }
 .testimonial-card footer { margin-top: 16px; font-size: 12.5px; color: var(--muted); }
 .testimonial-card footer strong { display: block; color: var(--olive-800); }
 .testimonial-form {
@@ -1025,8 +1025,9 @@ h1 em, h2 em { font-style: italic; color: var(--clay); }
 .footer__inner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .footer__brand, .footer__links { min-width: 0; }
 .footer__brand .brand { margin-bottom: 18px; }
+.brand--footer { display: inline-flex; align-items: center; gap: 12px; }
 .brand--footer .brand__mark { background: var(--mustard); color: var(--coral); flex: 0 0 auto; }
-.brand--footer .brand__name { color: var(--cream); }
+.brand--footer .brand__name { color: var(--cream); line-height: 1.1; }
 .footer__brand p { max-width: 340px; margin: 0; color: rgba(247, 242, 229, .68); font-size: 14px; line-height: 1.8; }
 .footer__links h3 { color: var(--mustard); font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 2px 0 16px; }
 .footer__links a { display: block; width: fit-content; max-width: 100%; color: rgba(247, 242, 229, .72); font-size: 14px; line-height: 1.5; margin-bottom: 10px; transition: color .2s ease; overflow-wrap: anywhere; }
